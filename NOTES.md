@@ -44,6 +44,8 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - **Menu** : le panneau `popover` est réglé pour couvrir tout l’écran sur fond vert sombre, comme l’état « menu ouvert » de la maquette. Les liens ont le style H2 ; un rembourrage de 8 px en haut et en bas donne une cible de plus de 44 px. La page courante est repérée par `[aria-current="page"]` : couleur claire et soulignée, pour ne pas reposer sur la couleur seule.
 - **Icônes colorées** : une icône insérée avec `<img>` garde la couleur de son fichier. J’ai donc exporté depuis Figma des variantes colorées (`logo-boussole-accent.svg`, `fermer-clair.svg`).
 - **Écart avec la maquette** : dans la maquette, le menu ouvert répète le logo en haut à gauche. Je ne l’ai pas ajouté dans le HTML du menu : un lecteur d’écran l’aurait annoncé deux fois.
+- **Pied de page** : une colonne flex avec 24 px entre les blocs, comme le composant Figma. Le club, l’adresse et la permanence sont regroupés dans un `<div class="pied__coordonnees">` (4 px entre les lignes) ; j’ai ajouté ce conteneur au HTML parce que, sans lui, ces trois lignes auraient pris l’écart de 24 px des autres blocs. Le filet clair est une bordure haute sur la navigation du pied de page. Icônes claires exportées depuis Figma (`logo-boussole-clair`, `courriel-clair`, `telephone-clair`).
+- **Écart assumé** : dans la maquette, les liens du pied de page sont séparés de 12 px et ne font que 25 px de haut. Je leur ai donné une hauteur minimale de 44 px (cible tactile) : la liste est un peu plus aérée que sur la maquette.
 
 ## Le défi de ma charte
 

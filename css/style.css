@@ -275,3 +275,92 @@ a {
 .menu :focus-visible {
   outline-color: var(--couleur-accent-doux);
 }
+
+
+/* ---------- Pied de page ---------- */
+
+.pied {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: var(--espace-48) var(--espace-24) var(--espace-32);
+  background-color: var(--couleur-surface-sombre);
+  color: var(--couleur-texte-inverse);
+}
+
+/* Logo : picto + nom du club, style « H3 » */
+.pied__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  font-family: var(--police-titre);
+  font-size: var(--taille-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Club, adresse et permanence : un seul bloc, lignes rapprochées */
+.pied__coordonnees {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+/* Style « Corps gras » */
+.pied__club {
+  font-weight: 700;
+}
+
+.pied__contacts,
+.pied__liens {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pied__contact {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+}
+
+/* Le filet clair qui sépare les liens du reste */
+.pied nav {
+  padding-top: var(--espace-24);
+  border-top: 1px solid var(--couleur-separateur-inverse);
+}
+
+/* Liens : 44 px de haut pour le doigt */
+.pied__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--couleur-texte-inverse);
+  text-decoration: none;
+}
+
+.pied__lien:hover,
+.pied__lien:active {
+  text-decoration: underline;
+}
+
+/* Page courante (mentions légales) : soulignée, comme dans le menu */
+.pied__lien[aria-current="page"] {
+  color: var(--couleur-accent-doux);
+  text-decoration: underline;
+}
+
+/* Style « Petit » */
+.pied__copyright {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-accent-doux);
+}
+
+/* Sur fond sombre, l’anneau de focus passe en clair */
+.pied :focus-visible {
+  outline-color: var(--couleur-accent-doux);
+}
