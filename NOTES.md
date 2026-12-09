@@ -17,13 +17,50 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 
 ## Le HTML
 
+- **Arborescence** : les pages `.html` à la racine, un dossier par type de ressource (`assets/img`, `assets/icons`, `assets/video`, `assets/fonts`), `css/style.css` (une seule feuille pour tout le site) et `src/js/` pour le JavaScript, comme l’impose le sujet. Chemins écrits depuis la racine (`/assets/…`), donc le site se teste avec Live Server.
+- **Textes** : repris à l’identique de `CONTENU.md`, sans les retaper, pour garder les apostrophes et les espaces insécables.
+- **Structure** : un seul `<h1>` par page, puis des `<section>` qui commencent par un `<h2>`, sans sauter de niveau. Exemple : « 6 sorties ce printemps » est un `<h2>`, sinon on passerait du `<h1>` aux `<h3>` des cartes. « À prévoir » est un `<h2>` même si la maquette lui donne le style H3 : la balise suit le plan, la taille viendra du CSS.
+- **Menu** : `<nav>` nommée par `aria-label`, ouverte avec `popover` + `popovertarget`, sans JavaScript. Le contenu du menu suit la maquette (Accueil, Les sorties, Le club, Contact et adhésion) ; les mentions légales sont dans le pied de page. La page en cours porte `aria-current="page"`, comme le demande la note de la maquette.
+- **Fil d’Ariane** : une deuxième `<nav>`, nommée, avec une `<ol>`. Les « / » ne sont pas dans le HTML (un lecteur d’écran les lirait), ils viendront en CSS.
+- **Liens ou boutons** : « Voir les prochaines sorties », « S’inscrire », « Adhérer » mènent quelque part, ce sont des `<a class="btn">`. Précédent / Suivant du carrousel et « Filtrer » font quelque chose, ce sont des `<button>`.
+- **Cartes** : `<article class="carte">` dans une `<ul>`, date en `<time datetime="…">`. Seules les crêtes et les raquettes ont une fiche : les autres cartes ont un `<a>` sans `href`, pour ne pas créer de lien cassé.
+- **Choix balise par balise** : témoignage et citation en `<figure>` + `<blockquote>` + `<figcaption>` ; étapes de la première sortie et du parcours en `<ol>` (l’ordre est l’information) ; équipe et partenaires en `<ul>` ; filtres en `<form method="get">` avec `<fieldset>` et `<legend>`, comme l’indique la note du wireframe (« envoyé par l’adresse de la page »).
+- **Écart assumé avec le cours** : le cours conseille des boutons radio en dessous de cinq options ; les filtres restent des listes déroulantes, parce que la maquette et le kit les dessinent ainsi.
+- **Classes** : nommage BEM en français (`carte__titre`, `btn--principal`, `etiquette carte__etiquette`), pour le bonus.
+- **Vidéo** : `<video controls>` sans lecture automatique, avec un `<track>` de sous-titres, pour respecter la note de la maquette (« ne démarre pas seule, se met en pause, sous-titres »).
+
 ## Le CSS
 
 ## Le défi de ma charte
 
 ## L’accessibilité
 
+- **Textes alternatifs** : écrits à partir des descriptions de `CONTENU.md`. Les pictos à côté d’un texte ont un `alt` vide ; une icône seule dans un bouton a un `alt` qui dit sa fonction (« Ouvrir le menu », « Sortie précédente »).
+- **Formulaires** : chaque champ a son `<label>` relié par `for` / `id`.
+- **Sous-titres** : la vidéo n’a pas de son ; les sous-titres le signalent (« [Vidéo sans paroles] ») et décrivent la scène.
+
 ## Le poids des pages
+
+Règle du cours : WebP pour les photos, export 2× plus grand que l’affichage, compression forte, moins de 200 Ko de médias par page.
+
+| Photo | Original (JPEG 1920 px) | WebP qualité 45 |
+|---|---|---|
+| accroche | 407 Ko | 21 Ko (780 px) |
+| item-1-les-cretes-du-lomont | 308 Ko | 28 Ko (780 px) |
+| item-2-raquettes | 535 Ko | 65 Ko (780 px) |
+| item-3-le-tour-des-etangs | 961 Ko | 86 Ko (780 px) |
+| item-4-le-belvedere-de-la-roche | 306 Ko | 36 Ko (780 px) |
+| item-5-balade-nocturne | 89 Ko | 5 Ko (780 px) |
+| item-6-les-gorges-du-doubs | 648 Ko | 48 Ko (780 px) |
+| fiche-1-galerie-1 | 1 031 Ko | 58 Ko (400 px) |
+| fiche-1-galerie-2 | 1 145 Ko | 19 Ko (400 px) |
+| fiche-2-galerie-1 | 752 Ko | 19 Ko (400 px) |
+| fiche-2-galerie-2 | 369 Ko | 7 Ko (400 px) |
+| **Total** | **6,4 Mo** | **391 Ko** |
+
+- **Vidéo** (Alex Moliski, Pexels) : fournie en 4K, 60 images/s, 24,5 Mo pour 6 secondes. Réduite en 960 × 540, 30 images/s, sans piste son : 0,6 Mo.
+- Les originaux sont gardés à part (`assets/img/jpg/`, `assets/video/original/`) et ne sont chargés par aucune page.
+- **Difficulté** : les fichiers déposés par l’IA contenaient des métadonnées de provenance (environ 8 Ko par icône). J’ai réexporté les icônes moi-même depuis Figma : environ 200 à 400 octets chacune.
 
 ## Le JavaScript
 
@@ -39,4 +76,5 @@ Outil : Claude (modèle Claude Opus 5.5), connecté à mon fichier Figma.
 **Pour le code**
 - Le code est écrit avec Claude. Les techniques utilisées proviennent exclusivement des cours d’intégration (R111), de développement web (R112), d’hébergement (R113) et de celles données dans le sujet.
 - Chaque fichier porte en commentaire le modèle et le prompt utilisés.
+- Fichiers préparés avec l’IA : la conversion des photos en WebP et de la vidéo, le fichier de sous-titres, l’export des icônes (réexportées ensuite par moi). Les réglages (tailles, qualité) suivent la règle du cours.
 - L’ensemble du code est relu par moi, puis validé ou contesté.
