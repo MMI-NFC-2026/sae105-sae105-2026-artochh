@@ -29,9 +29,10 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - **Classes** : nommage BEM en français (`carte__titre`, `btn--principal`, `etiquette carte__etiquette`), pour le bonus.
 - **Vidéo** : `<video controls>` sans lecture automatique, avec un `<track>` de sous-titres, pour respecter la note de la maquette (« ne démarre pas seule, se met en pause, sous-titres »).
 - **Formulaire de contact** : chaque champ a le `type` qui ouvre le bon clavier sur téléphone (`email`, `tel`), un `autocomplete` (`name`, `email`, `tel`) pour que le navigateur remplisse à la place du visiteur, et un `textarea` pour le message. Les champs obligatoires (`required`) et le type `email` sont vérifiés par le navigateur, sans JavaScript. La case de consentement est obligatoire.
-- **Plan d’accès** : le kit ne fournit pas d’image (« une image à fournir ») ; comme dans la maquette, un encart avec l’adresse et un lien « Ouvrir l’itinéraire » vers OpenStreetMap.
+- **Plan d’accès** : le kit demande « une image à fournir ». J’ai utilisé une capture d’OpenStreetMap, recadrée au format 3/2 et exportée en WebP 780 px, avec l’adresse et un lien « Ouvrir l’itinéraire » en dessous. La licence d’OpenStreetMap (ODbL) impose de créditer ses contributeurs : la mention est dans les mentions légales.
 - **Mentions légales** : l’hébergeur (Netlify) est complété avec l’adresse officielle donnée par Netlify. Les crédits reprennent ceux de `CREDITS.md` : chaque photo avec un lien vers son auteur et vers la photo sur Unsplash, la vidéo d’Alex Moliski (Pexels), les polices (licence SIL Open Font License) et les icônes Lucide. Les intitulés internes du kit (« Item 1 », « Fiche 1 · galerie ») sont remplacés par des noms compréhensibles pour un visiteur.
 - **Page 404** : textes de la maquette. Tous les chemins partent de la racine (`/assets/…`, `/css/…`) : c’est indispensable ici, car Netlify affiche cette page à n’importe quelle adresse inconnue, même dans un sous-dossier. Le champ de recherche est en `type="search"` (croix d’effacement sur mobile). Pas de fil d’Ariane : la 404 ne fait pas partie de l’arborescence.
+- **Logos des partenaires** : les partenaires sont fictifs (« leurs logos sont à dessiner », d’après le kit). Dans Figma, chaque logo associe un picto du kit dans une pastille `accent-doux` et le nom du partenaire en dessous. Dans le code, seul le picto est une image (`alt` vide, car décoratif) ; le nom est un vrai texte (`<p>`). C’est plus léger qu’un SVG avec le texte vectorisé (environ 20 Ko par logo) et le nom reste lisible par un lecteur d’écran, traduisible et agrandissable. La pastille viendra du CSS.
 
 ## Le CSS
 
@@ -46,8 +47,16 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - **Écart avec la maquette** : dans la maquette, le menu ouvert répète le logo en haut à gauche. Je ne l’ai pas ajouté dans le HTML du menu : un lecteur d’écran l’aurait annoncé deux fois.
 - **Pied de page** : une colonne flex avec 24 px entre les blocs, comme le composant Figma. Le club, l’adresse et la permanence sont regroupés dans un `<div class="pied__coordonnees">` (4 px entre les lignes) ; j’ai ajouté ce conteneur au HTML parce que, sans lui, ces trois lignes auraient pris l’écart de 24 px des autres blocs. Le filet clair est une bordure haute sur la navigation du pied de page. Icônes claires exportées depuis Figma (`logo-boussole-clair`, `courriel-clair`, `telephone-clair`).
 - **Écart assumé** : dans la maquette, les liens du pied de page sont séparés de 12 px et ne font que 25 px de haut. Je leur ai donné une hauteur minimale de 44 px (cible tactile) : la liste est un peu plus aérée que sur la maquette.
+- **Étiquette et boutons** : deux blocs réutilisables. Les boutons ont 48 px de haut ; leurs états (`:hover`, `:active`) bougent le dessin (`transform`) sans changer de couleur, pour ne pas ajouter de couleur hors charte. La transition utilise la variable de durée, coupée par `prefers-reduced-motion`. Flèche crème (`fleche-clair.svg`) sur les boutons orange.
+- **Accroche** : une colonne flex avec 16 px d’écart, comme dans la maquette ; le bouton garde sa taille grâce à `align-self: flex-start`.
 
 ## Le défi de ma charte
+
+Charte « Artisanal chaleureux » : des photos en bichromie aux couleurs de la charte. Outils indiqués par le sujet : `filter: grayscale()`, `mix-blend-mode`, conteneur coloré.
+
+- **Même structure que dans Figma** : le conteneur `.bichromie` a le fond clair (`--couleur-accent-doux`) ; la photo passe en noir et blanc (`filter: grayscale(1) contrast(1.45)`) et se multiplie avec ce fond (`mix-blend-mode: multiply`) ; un pseudo-élément `::after` pose la teinte sombre (`--couleur-image-ombre`) en `mix-blend-mode: lighten`. Le contraste renforcé garde la photo lisible : c’était le reproche fait à la maquette (aplat brun).
+- **Recadrage** : les photos n’ont pas toutes le même format (certaines sont verticales). Le conteneur a un rapport fixe de 3/2 (`aspect-ratio`) et la photo le remplit sans se déformer (`object-fit: cover`). Ces deux propriétés ne sont pas dans les diapos, mais sans elles les cartes n’auraient pas toutes la même hauteur.
+- **Le piège d’accessibilité** : la photo reste une information ; chaque image garde son `alt`, et la bichromie ne doit jamais la rendre illisible.
 
 ## L’accessibilité
 
@@ -76,6 +85,7 @@ Règle du cours : WebP pour les photos, export 2× plus grand que l’affichage,
 | fiche-2-galerie-2 | 369 Ko | 7 Ko (400 px) |
 | **Total** | **6,4 Mo** | **391 Ko** |
 
+- **Plan d’accès** : capture d’OpenStreetMap recadrée en 780 × 520, WebP qualité 60 (et non 45 comme les photos, pour garder les noms de rues lisibles) : 20 Ko.
 - **Vidéo** (Alex Moliski, Pexels) : fournie en 4K, 60 images/s, 24,5 Mo pour 6 secondes. Réduite en 960 × 540, 30 images/s, sans piste son : 0,6 Mo.
 - Les originaux sont gardés à part (`assets/img/jpg/`, `assets/video/original/`) et ne sont chargés par aucune page.
 - **Difficulté** : les fichiers déposés par l’IA contenaient des métadonnées de provenance (environ 8 Ko par icône). J’ai réexporté les icônes moi-même depuis Figma : environ 200 à 400 octets chacune.

@@ -364,3 +364,108 @@ a {
 .pied :focus-visible {
   outline-color: var(--couleur-accent-doux);
 }
+
+
+/* ---------- Étiquette (style « Étiquette ») ---------- */
+
+.etiquette {
+  align-self: flex-start;
+  padding: var(--espace-4) var(--espace-12);
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-accent-doux);
+  color: var(--couleur-texte);
+  font-size: var(--taille-s);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+
+/* ---------- Boutons (style « Bouton ») ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--espace-8);
+  min-height: 48px;
+  padding: var(--espace-12) var(--espace-24);
+  border: 2px solid transparent;
+  border-radius: var(--rayon-pilule);
+  font-family: var(--police-texte);
+  font-size: var(--taille-m);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--duree-mouvement) ease;
+}
+
+.btn--principal {
+  background-color: var(--couleur-accent);
+  color: var(--couleur-texte-inverse);
+}
+
+.btn--secondaire {
+  border-color: var(--couleur-texte);
+  background-color: transparent;
+  color: var(--couleur-texte);
+}
+
+/* Les états : on bouge le dessin, pas la place (aucune couleur ajoutée) */
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+
+/* ---------- Photos en bichromie (le défi de la charte) ---------- */
+
+/* Le conteneur coloré donne la teinte claire */
+.bichromie {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-accent-doux);
+}
+
+/* La photo passe en noir et blanc, puis se multiplie avec le fond */
+.bichromie__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.45);
+  mix-blend-mode: multiply;
+}
+
+/* La teinte sombre éclaircit les noirs, comme le calque « teinte » de Figma */
+.bichromie::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--couleur-image-ombre);
+  mix-blend-mode: lighten;
+}
+
+
+/* ---------- Accueil : l’accroche ---------- */
+
+.accroche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-32) var(--espace-24) var(--espace-48);
+}
+
+/* Style « Chapô » */
+.accroche__chapo {
+  font-size: var(--taille-l);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
