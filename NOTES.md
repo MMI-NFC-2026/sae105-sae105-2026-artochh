@@ -40,6 +40,10 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - **Unités** : `rem` pour les tailles de texte et les espacements (ils suivent la taille de texte choisie par le visiteur), `px` pour les rayons et les bordures, comme le recommande le cours.
 - **Bases** : `box-sizing: border-box` partout, le style « Corps » posé sur `body` (il descend par héritage), `img, video { max-width: 100%; height: auto; }`, et les titres `h1`, `h2`, `h3` réglés selon les styles H1, H2 et H4 de la maquette, avec `text-wrap: balance`.
 - **Focus et mouvement** : un anneau `:focus-visible` (pour le clavier seulement) et une variable de durée que `prefers-reduced-motion` met à 0.
+- **En-tête** : `display: flex` avec `justify-content: space-between` (logo à gauche, bouton à droite), 64 px de haut, filet `--couleur-bordure` en bas. Le bouton menu fait 48 × 48 px.
+- **Menu** : le panneau `popover` est réglé pour couvrir tout l’écran sur fond vert sombre, comme l’état « menu ouvert » de la maquette. Les liens ont le style H2 ; un rembourrage de 8 px en haut et en bas donne une cible de plus de 44 px. La page courante est repérée par `[aria-current="page"]` : couleur claire et soulignée, pour ne pas reposer sur la couleur seule.
+- **Icônes colorées** : une icône insérée avec `<img>` garde la couleur de son fichier. J’ai donc exporté depuis Figma des variantes colorées (`logo-boussole-accent.svg`, `fermer-clair.svg`).
+- **Écart avec la maquette** : dans la maquette, le menu ouvert répète le logo en haut à gauche. Je ne l’ai pas ajouté dans le HTML du menu : un lecteur d’écran l’aurait annoncé deux fois.
 
 ## Le défi de ma charte
 
@@ -49,6 +53,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - **Formulaires** : chaque champ a son `<label>` relié par `for` / `id`.
 - **Sous-titres** : la vidéo n’a pas de son ; les sous-titres le signalent (« [Vidéo sans paroles] ») et décrivent la scène.
 - **Aide sous un champ** : la phrase « Pour vous répondre — jamais transmis. » est reliée au champ courriel par `aria-describedby`, pour qu’un lecteur d’écran la lise avec le champ (le HTML seul ne sait pas faire ce lien).
+- **Focus sur fond sombre** : l’anneau orange ne fait qu’environ 2,6:1 sur le vert sombre ; dans le menu, il passe en `--couleur-accent-doux` pour rester visible.
 
 ## Le poids des pages
 
