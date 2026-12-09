@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Les Semelles du Lomont — Page introuvable (404.html)
+    Code écrit avec Claude (Anthropic), modèle Claude Opus 5.5.
+    Prompt : « Écris le HTML de la page 404.html à partir de ma maquette Figma,
+    en n’utilisant que les techniques vues en cours et dans le sujet. »
+    Les techniques utilisées proviennent exclusivement des cours d’hébergement (R113),
+    de développement web (R112), d’intégration (R111) et de celles fournies dans le sujet.
+    L’ensemble du code est relu par Arthis Rouby, puis validé ou confronté.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable — Les Semelles du Lomont, club de randonnée</title>
+  <link rel="icon" href="/assets/icons/logo-boussole.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a class="entete__logo" href="/">
+      <img class="entete__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </a>
+
+    <button class="entete__bouton" type="button" popovertarget="menu">
+      <img src="/assets/icons/menu.svg" alt="Ouvrir le menu" width="24" height="24">
+    </button>
+
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <button class="menu__fermer" type="button" popovertarget="menu">
+        <img src="/assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+      </button>
+      <ul class="menu__liste">
+        <li><a class="menu__lien" href="/">Accueil</a></li>
+        <li><a class="menu__lien" href="/sorties.html">Les sorties</a></li>
+        <li><a class="menu__lien" href="/le-club.html">Le club</a></li>
+        <li><a class="menu__lien" href="/contact.html">Contact et adhésion</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="page__intro">
+      <p class="etiquette">Erreur 404</p>
+      <h1 class="page__titre">Ce sentier ne mène nulle part.</h1>
+      <p class="page__chapo">La page que vous cherchez a peut-être changé d’adresse, ou n’a jamais existé. Pas d’inquiétude : on vous remet sur le bon chemin.</p>
+    </div>
+
+    <section class="recherche">
+      <h2 class="recherche__titre">Rechercher sur le site</h2>
+      <form class="recherche__formulaire" method="get">
+        <div class="champ">
+          <label class="champ__label" for="mot-cle">Mot-clé</label>
+          <input class="champ__saisie" type="search" id="mot-cle" name="q" placeholder="Une sortie, un lieu, un niveau…">
+        </div>
+        <button class="btn btn--principal" type="submit">
+          Rechercher
+          <img src="/assets/icons/fleche.svg" alt="" width="20" height="20">
+        </button>
+      </form>
+    </section>
+
+    <section class="reprendre">
+      <h2 class="reprendre__titre">Ou reprenez par ici</h2>
+      <ul class="reprendre__liste">
+        <li>
+          <a class="btn btn--secondaire" href="/sorties.html">
+            Voir les prochaines sorties
+            <img src="/assets/icons/fleche.svg" alt="" width="20" height="20">
+          </a>
+        </li>
+        <li>
+          <a class="btn btn--secondaire" href="/">
+            Revenir à l’accueil
+            <img src="/assets/icons/fleche.svg" alt="" width="20" height="20">
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p class="pied__logo">
+      <img class="pied__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </p>
+    <p class="pied__club">Club de randonnée</p>
+    <p class="pied__texte">Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans</p>
+    <p class="pied__texte">permanence le vendredi, 18 h – 20 h</p>
+
+    <ul class="pied__contacts">
+      <li class="pied__contact">
+        <img src="/assets/icons/courriel.svg" alt="Courriel" width="20" height="20">
+        <a class="pied__lien" href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
+      </li>
+      <li class="pied__contact">
+        <img src="/assets/icons/telephone.svg" alt="Téléphone" width="20" height="20">
+        <a class="pied__lien" href="tel:+33353010044">03 53 01 00 44</a>
+      </li>
+    </ul>
+
+    <nav aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a class="pied__lien" href="/sorties.html">Les sorties</a></li>
+        <li><a class="pied__lien" href="/le-club.html">Le club</a></li>
+        <li><a class="pied__lien" href="/contact.html">Contact et adhésion</a></li>
+        <li><a class="pied__lien" href="/mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+
+    <p class="pied__copyright">© 2027 Les Semelles du Lomont — association loi 1901</p>
+  </footer>
+
+</body>
+</html>
