@@ -30,6 +30,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - **Vidéo** : `<video controls>` sans lecture automatique, avec un `<track>` de sous-titres, pour respecter la note de la maquette (« ne démarre pas seule, se met en pause, sous-titres »).
 - **Formulaire de contact** : chaque champ a le `type` qui ouvre le bon clavier sur téléphone (`email`, `tel`), un `autocomplete` (`name`, `email`, `tel`) pour que le navigateur remplisse à la place du visiteur, et un `textarea` pour le message. Les champs obligatoires (`required`) et le type `email` sont vérifiés par le navigateur, sans JavaScript. La case de consentement est obligatoire.
 - **Plan d’accès** : le kit ne fournit pas d’image (« une image à fournir ») ; comme dans la maquette, un encart avec l’adresse et un lien « Ouvrir l’itinéraire » vers OpenStreetMap.
+- **Mentions légales** : l’hébergeur (Netlify) est complété avec l’adresse officielle donnée par Netlify. Les crédits reprennent ceux de `CREDITS.md` : chaque photo avec un lien vers son auteur et vers la photo sur Unsplash, la vidéo d’Alex Moliski (Pexels), les polices (licence SIL Open Font License) et les icônes Lucide. Les intitulés internes du kit (« Item 1 », « Fiche 1 · galerie ») sont remplacés par des noms compréhensibles pour un visiteur.
 
 ## Le CSS
 

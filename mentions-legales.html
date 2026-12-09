@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Les Semelles du Lomont — Mentions légales (mentions-legales.html)
+    Code écrit avec Claude (Anthropic), modèle Claude Opus 5.5.
+    Prompt : « Écris le HTML de la page mentions-legales.html à partir de CONTENU.md, de CREDITS.md
+    et de ma maquette Figma, en n’utilisant que les techniques vues en cours et dans le sujet. »
+    Les techniques utilisées proviennent exclusivement des cours d’hébergement (R113),
+    de développement web (R112), d’intégration (R111) et de celles fournies dans le sujet.
+    L’ensemble du code est relu par Arthis Rouby, puis validé ou confronté.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentions légales — Les Semelles du Lomont, club de randonnée</title>
+  <meta name="description" content="Mentions légales du site Les Semelles du Lomont : éditeur, hébergement, données personnelles et crédits.">
+  <link rel="icon" href="/assets/icons/logo-boussole.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a class="entete__logo" href="/">
+      <img class="entete__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </a>
+
+    <button class="entete__bouton" type="button" popovertarget="menu">
+      <img src="/assets/icons/menu.svg" alt="Ouvrir le menu" width="24" height="24">
+    </button>
+
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <button class="menu__fermer" type="button" popovertarget="menu">
+        <img src="/assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+      </button>
+      <ul class="menu__liste">
+        <li><a class="menu__lien" href="/">Accueil</a></li>
+        <li><a class="menu__lien" href="/sorties.html">Les sorties</a></li>
+        <li><a class="menu__lien" href="/le-club.html">Le club</a></li>
+        <li><a class="menu__lien" href="/contact.html">Contact et adhésion</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <nav class="ariane" aria-label="Fil d’Ariane">
+      <ol class="ariane__liste">
+        <li class="ariane__item"><a class="ariane__lien" href="/">Accueil</a></li>
+        <li class="ariane__item" aria-current="page">Mentions légales</li>
+      </ol>
+    </nav>
+
+    <h1 class="page__titre">Mentions légales</h1>
+
+    <section class="mentions">
+      <h2 class="mentions__titre">Éditeur du site</h2>
+      <p class="mentions__texte">Association Les Semelles du Lomont, loi 1901, Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans. Directrice de la publication : Fatou Diallo.</p>
+    </section>
+
+    <section class="mentions">
+      <h2 class="mentions__titre">Hébergement</h2>
+      <p class="mentions__texte">Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis.</p>
+    </section>
+
+    <section class="mentions">
+      <h2 class="mentions__titre">Données personnelles</h2>
+      <p class="mentions__texte">Les données du formulaire de contact servent uniquement à répondre à votre demande. Elles ne sont ni cédées ni conservées au-delà d’un an. Vous pouvez demander leur suppression à <a href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>.</p>
+    </section>
+
+    <section class="mentions">
+      <h2 class="mentions__titre">Crédits</h2>
+      <p class="mentions__texte">Site réalisé par Arthis Rouby, étudiant en BUT MMI, dans le cadre d’une SAÉ — client fictif.</p>
+      <p class="mentions__texte">Photographies, publiées sous la <a href="https://unsplash.com/license">licence Unsplash</a> :</p>
+      <ul class="mentions__liste">
+          <li>Accueil, photo d’accroche : photo de <a href="https://unsplash.com/@gregda?utm_source=sae105_kit&utm_medium=referral">Gregory DALLEAU</a> sur <a href="https://unsplash.com/photos/group-of-people-on-top-of-mountain-under-gray-sky-wAOKtzvZ350?utm_source=sae105_kit&utm_medium=referral">Unsplash</a></li>
+          <li>Les crêtes du Lomont (carte et fiche) : photo de <a href="https://unsplash.com/@dmat?utm_source=sae105_kit&utm_medium=referral">Dmytro Matsiuk</a> sur <a href="https://unsplash.com/photos/group-of-people-carrying-hiking-bags-walking-on-hilltop-during-daytime-z-BXGZbLdS0?utm_source=sae105_kit&utm_medium=referral">Unsplash</a></li>
+          <li>Raquettes au Ballon d’Alsace (carte et fiche) : photo de <a href="https://unsplash.com/@greg_rosenke?utm_source=sae105_kit&utm_medium=referral">Greg Rosenke</a> sur <a href="https://unsplash.com/photos/four-person-walking-on-snow-field-UkIinksPvT0?utm_source=sae105_kit&utm_medium=referral">Unsplash</a></li>
+          <li>Le tour des étangs : photo de <a href="https://unsplash.com/@fosterious?utm_source=sae105_kit&utm_medium=referral">Sean Foster</a> sur <a href="https://unsplash.com/photos/a-large-body-of-water-surrounded-by-trees-ZCz2N3Rlw-o?utm_source=sae105_kit&utm_medium=referral">Unsplash</a></li>
+          <li>Le belvédère de la Roche : photo de <a href="https://unsplash.com/@dariobroe?utm_source=sae105_kit&utm_medium=referral">Dario Brönnimann</a> sur <a href="https://unsplash.com/photos/man-in-black-jacket-standing-on-rock-mountain-during-daytime-tu2apPbNQTs?utm_source=sae105_kit&utm_medium=referral">Unsplash</a></li>
+          <li>Balade nocturne aux flambeaux : photo de <a href="https://unsplash.com/@vishnuprajapati?utm_source=sae105_kit&utm_medium=referral">Vishnu Prajapati</a> sur <a href="https://unsplash.com/photos/silhouette-on-people-standing-on-mountain-during-blue-hour-RaEFRWLy9ME?utm_source=sae105_kit&utm_medium=referral">Unsplash</a></li>
+          <li>Les gorges du Doubs : photo de <a href="https://unsplash.com/@virgil953?utm_source=sae105_kit&utm_medium=referral">virgil maierean</a> sur <a href="https://unsplash.com/photos/a-wide-river-flows-past-a-steep-forested-cliff-o5v-rNVjtHw?utm_source=sae105_kit&utm_medium=referral">Unsplash</a></li>
+          <li>Galerie des crêtes du Lomont : photo de <a href="https://unsplash.com/@alexmoliski?utm_source=sae105_kit&utm_medium=referral">Alex Moliski</a> sur <a href="https://unsplash.com/photos/a-group-of-people-with-backpacks-walking-up-a-trail-M9wFsA0mLOw?utm_source=sae105_kit&utm_medium=referral">Unsplash</a></li>
+          <li>Galerie des crêtes du Lomont : photo de <a href="https://unsplash.com/@geoffreychevt?utm_source=sae105_kit&utm_medium=referral">Geoffrey Chevtchenko</a> sur <a href="https://unsplash.com/photos/a-group-of-people-hiking-xOerhxSjLrM?utm_source=sae105_kit&utm_medium=referral">Unsplash</a></li>
+          <li>Galerie des raquettes : photo de <a href="https://unsplash.com/@souvenirpixels?utm_source=sae105_kit&utm_medium=referral">James Wheeler</a> sur <a href="https://unsplash.com/photos/low-angle-photography-of-snow-covered-forest-Ku4GVSM53ko?utm_source=sae105_kit&utm_medium=referral">Unsplash</a></li>
+          <li>Galerie des raquettes : photo de <a href="https://unsplash.com/@makeitcount?utm_source=sae105_kit&utm_medium=referral">Jisu Han</a> sur <a href="https://unsplash.com/photos/white-bottle-and-mug-in-snowy-field-with-mountains-V4DEVYXwdYo?utm_source=sae105_kit&utm_medium=referral">Unsplash</a></li>
+      </ul>
+      <p class="mentions__texte">Vidéo : <a href="https://www.pexels.com/fr-fr/@alexmoliski/">Alex Moliski</a>, Pexels.</p>
+      <p class="mentions__texte">Polices : Bricolage Grotesque et Atkinson Hyperlegible Next (licence SIL Open Font License).</p>
+      <p class="mentions__texte">Icônes : Lucide (licence ISC).</p>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p class="pied__logo">
+      <img class="pied__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </p>
+    <p class="pied__club">Club de randonnée</p>
+    <p class="pied__texte">Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans</p>
+    <p class="pied__texte">permanence le vendredi, 18 h – 20 h</p>
+
+    <ul class="pied__contacts">
+      <li class="pied__contact">
+        <img src="/assets/icons/courriel.svg" alt="Courriel" width="20" height="20">
+        <a class="pied__lien" href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
+      </li>
+      <li class="pied__contact">
+        <img src="/assets/icons/telephone.svg" alt="Téléphone" width="20" height="20">
+        <a class="pied__lien" href="tel:+33353010044">03 53 01 00 44</a>
+      </li>
+    </ul>
+
+    <nav aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a class="pied__lien" href="/sorties.html">Les sorties</a></li>
+        <li><a class="pied__lien" href="/le-club.html">Le club</a></li>
+        <li><a class="pied__lien" href="/contact.html">Contact et adhésion</a></li>
+        <li><a class="pied__lien" href="/mentions-legales.html" aria-current="page">Mentions légales</a></li>
+      </ul>
+    </nav>
+
+    <p class="pied__copyright">© 2027 Les Semelles du Lomont — association loi 1901</p>
+  </footer>
+
+</body>
+</html>
