@@ -35,6 +35,12 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 
 ## Le CSS
 
+- **Polices** : 4 fichiers `.woff2` (Bricolage Grotesque 600 et 800, Atkinson Hyperlegible Next 400 et 700), sous-ensemble `latin` seulement, 68 Ko en tout, récupérés sur Fontsource comme le conseille le cours. Un `@font-face` par graisse, avec `font-display: swap` pour que le texte s’affiche tout de suite avec la police de secours. Chaque pile se termine par `system-ui, sans-serif`.
+- **Variables** : les mêmes noms que la collection « Charte » de Figma, traduits en CSS (`couleur/accent` → `--couleur-accent`, `espace/16` → `--espace-16`). Les alias de Figma restent des alias : `--couleur-texte-inverse: var(--couleur-surface)`.
+- **Unités** : `rem` pour les tailles de texte et les espacements (ils suivent la taille de texte choisie par le visiteur), `px` pour les rayons et les bordures, comme le recommande le cours.
+- **Bases** : `box-sizing: border-box` partout, le style « Corps » posé sur `body` (il descend par héritage), `img, video { max-width: 100%; height: auto; }`, et les titres `h1`, `h2`, `h3` réglés selon les styles H1, H2 et H4 de la maquette, avec `text-wrap: balance`.
+- **Focus et mouvement** : un anneau `:focus-visible` (pour le clavier seulement) et une variable de durée que `prefers-reduced-motion` met à 0.
+
 ## Le défi de ma charte
 
 ## L’accessibilité

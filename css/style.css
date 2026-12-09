@@ -1,0 +1,174 @@
+/*
+  Les Semelles du Lomont — feuille de style unique du site (css/style.css)
+  Code écrit avec Claude (Anthropic), modèle Claude Opus 5.5.
+  Prompt : « Écris le CSS du site à partir des variables et des styles de ma maquette Figma,
+  étape par étape, en n’utilisant que les techniques vues en cours et dans le sujet. »
+  Les techniques utilisées proviennent exclusivement des cours d’hébergement (R113),
+  de développement web (R112), d’intégration (R111) et de celles fournies dans le sujet.
+  L’ensemble du code est relu par Arthis Rouby, puis validé ou confronté.
+
+  Ordre de la feuille : 1. les polices  2. les variables  3. les bases  4. les blocs
+*/
+
+
+/* ==========================================================
+   1. Les polices
+   ========================================================== */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/bricolage-grotesque-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/bricolage-grotesque-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/assets/fonts/atkinson-hyperlegible-next-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/assets/fonts/atkinson-hyperlegible-next-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+
+/* ==========================================================
+   2. Les variables
+   ========================================================== */
+
+:root {
+  /* Couleurs, nommées par rôle */
+  --couleur-surface: #f4eee3;
+  --couleur-surface-alt: #e8dfce;
+  --couleur-surface-sombre: #1d2b24;
+  --couleur-texte: #1f1e1b;
+  --couleur-texte-secondaire: #5b564d;
+  --couleur-texte-inverse: var(--couleur-surface);
+  --couleur-accent: #b93e12;
+  --couleur-accent-doux: #f5d3bc;
+  --couleur-image-ombre: #66220a;
+  --couleur-bordure: #cfc3ad;
+  --couleur-bordure-champ: var(--couleur-texte-secondaire);
+  --couleur-coche: #2e6a4e;
+  --couleur-separateur-inverse: rgb(245 237 227 / 20%);
+
+  /* Espacements, en rem (1rem = 16 px) */
+  --espace-4: 0.25rem;
+  --espace-8: 0.5rem;
+  --espace-12: 0.75rem;
+  --espace-16: 1rem;
+  --espace-24: 1.5rem;
+  --espace-32: 2rem;
+  --espace-48: 3rem;
+
+  /* Rayons, en px */
+  --rayon-carte: 12px;
+  --rayon-pilule: 999px;
+
+  /* Tailles de texte, en rem */
+  --taille-s: 0.875rem;  /* 14 px */
+  --taille-m: 1rem;      /* 16 px */
+  --taille-l: 1.25rem;   /* 20 px */
+  --taille-xl: 1.5rem;   /* 24 px */
+  --taille-2xl: 2rem;    /* 32 px */
+  --taille-3xl: 2.5rem;  /* 40 px */
+
+  /* Polices, avec leur pile de secours */
+  --police-titre: "Bricolage Grotesque", system-ui, sans-serif;
+  --police-texte: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+
+  /* Mouvement */
+  --duree-mouvement: 0.2s;
+}
+
+
+/* ==========================================================
+   3. Les bases
+   ========================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Style « Corps » : il descend partout par héritage */
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--taille-m);
+  line-height: 1.55;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-surface);
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Les titres : la balise suit le plan, le style suit la maquette */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--police-titre);
+  text-wrap: balance;
+}
+
+/* Style « H1 » */
+h1 {
+  font-size: var(--taille-3xl);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Style « H2 » */
+h2 {
+  font-size: var(--taille-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* Style « H4 » : titres des cartes et des étapes */
+h3 {
+  font-size: var(--taille-l);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--couleur-accent);
+}
+
+/* L’anneau de focus, pour le clavier seulement */
+:focus-visible {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 3px;
+}
+
+/* « Réduire les animations » : on coupe le mouvement partout */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree-mouvement: 0s;
+  }
+}
