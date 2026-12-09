@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Les Semelles du Lomont — Les crêtes du Lomont (cretes-du-lomont.html)
+    Code écrit avec Claude (Anthropic), modèle Claude Opus 5.5.
+    Prompt : « Écris le HTML de la fiche cretes-du-lomont.html à partir de CONTENU.md et de ma maquette Figma,
+    en n’utilisant que les techniques vues en cours et dans le sujet. »
+    Les techniques utilisées proviennent exclusivement des cours d’hébergement (R113),
+    de développement web (R112), d’intégration (R111) et de celles fournies dans le sujet.
+    L’ensemble du code est relu par Arthis Rouby, puis validé ou confronté.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les crêtes du Lomont — Les Semelles du Lomont, club de randonnée</title>
+  <meta name="description" content="Les crêtes du Lomont : une boucle de 14 km sur la ligne de crête qui domine la vallée du Doubs, le dimanche 7 mars 2027. Niveau moyen.">
+  <link rel="icon" href="/assets/icons/logo-boussole.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a class="entete__logo" href="/">
+      <img class="entete__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </a>
+
+    <button class="entete__bouton" type="button" popovertarget="menu">
+      <img src="/assets/icons/menu.svg" alt="Ouvrir le menu" width="24" height="24">
+    </button>
+
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <button class="menu__fermer" type="button" popovertarget="menu">
+        <img src="/assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+      </button>
+      <ul class="menu__liste">
+        <li><a class="menu__lien" href="/">Accueil</a></li>
+        <li><a class="menu__lien" href="/sorties.html">Les sorties</a></li>
+        <li><a class="menu__lien" href="/le-club.html">Le club</a></li>
+        <li><a class="menu__lien" href="/contact.html">Contact et adhésion</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <nav class="ariane" aria-label="Fil d’Ariane">
+      <ol class="ariane__liste">
+        <li class="ariane__item"><a class="ariane__lien" href="/">Accueil</a></li>
+        <li class="ariane__item"><a class="ariane__lien" href="/sorties.html">Les sorties</a></li>
+        <li class="ariane__item" aria-current="page">Les crêtes du Lomont</li>
+      </ol>
+    </nav>
+
+    <div class="fiche__intro">
+      <p class="etiquette fiche__etiquette">Moyen</p>
+      <h1 class="fiche__titre">Les crêtes du Lomont</h1>
+      <p class="fiche__chapo">Une boucle sur la ligne de crête qui domine la vallée du Doubs, avec la vue sur les Alpes par temps clair. Un classique du club, magnifique au printemps, quand la forêt reverdit.</p>
+    </div>
+
+    <figure class="fiche__figure">
+      <div class="bichromie fiche__visuel">
+        <img class="bichromie__image" src="/assets/img/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="780" height="517">
+      </div>
+      <figcaption class="fiche__legende">Sur la crête, à mi-parcours : la vallée du Doubs en contrebas.</figcaption>
+    </figure>
+
+    <ul class="infos">
+      <li class="infos__item">
+        <span class="infos__label">Date</span>
+        <span class="infos__valeur"><time datetime="2027-03-07T09:00">dimanche 7 mars 2027, départ 9 h</time></span>
+      </li>
+      <li class="infos__item">
+        <span class="infos__label">Distance</span>
+        <span class="infos__valeur">14 km</span>
+      </li>
+      <li class="infos__item">
+        <span class="infos__label">Dénivelé</span>
+        <span class="infos__valeur">520 m</span>
+      </li>
+      <li class="infos__item">
+        <span class="infos__label">Durée</span>
+        <span class="infos__valeur">5 h, pause comprise</span>
+      </li>
+      <li class="infos__item">
+        <span class="infos__label">Niveau</span>
+        <span class="infos__valeur">moyen : bonne condition physique</span>
+      </li>
+    </ul>
+
+    <a class="btn btn--principal" href="/contact.html">
+      S’inscrire à cette sortie
+      <img src="/assets/icons/fleche.svg" alt="" width="20" height="20">
+    </a>
+
+    <section class="parcours">
+      <h2 class="parcours__titre">Le parcours</h2>
+      <ol class="parcours__liste">
+        <li class="parcours__etape">
+          <img src="/assets/icons/coche.svg" alt="" width="24" height="24">
+          Départ de Pont-de-Roide par le sentier des carrières
+        </li>
+        <li class="parcours__etape">
+          <img src="/assets/icons/coche.svg" alt="" width="24" height="24">
+          Montée régulière vers la crête : 300 m sur 3 km
+        </li>
+        <li class="parcours__etape">
+          <img src="/assets/icons/coche.svg" alt="" width="24" height="24">
+          Pique-nique au belvédère, à l’abri du vent
+        </li>
+        <li class="parcours__etape">
+          <img src="/assets/icons/coche.svg" alt="" width="24" height="24">
+          Retour par la forêt, en descente douce
+        </li>
+      </ol>
+    </section>
+
+    <section class="prevoir">
+      <h2 class="prevoir__titre">À prévoir</h2>
+      <p class="prevoir__texte">Chaussures de randonnée montantes, deux litres d’eau, un pique-nique, un coupe-vent et une couche chaude pour les pauses : en mars, la crête reste fraîche.</p>
+    </section>
+
+    <section class="galerie">
+      <h2 class="galerie__titre">En images</h2>
+      <ul class="galerie__liste">
+        <li class="galerie__item">
+          <div class="bichromie galerie__visuel">
+            <img class="bichromie__image" src="/assets/img/fiche-1-galerie-1.webp" alt="Un groupe de randonneurs sur un sentier forestier" width="400" height="600">
+          </div>
+        </li>
+        <li class="galerie__item">
+          <div class="bichromie galerie__visuel">
+            <img class="bichromie__image" src="/assets/img/fiche-1-galerie-2.webp" alt="Une pause pique-nique face à la vue" width="400" height="400">
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="autre-sortie">
+      <h2 class="autre-sortie__titre">Une autre sortie ?</h2>
+      <article class="carte">
+        <div class="bichromie carte__visuel">
+          <img class="bichromie__image" src="/assets/img/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="780" height="1040">
+        </div>
+        <div class="carte__contenu">
+          <p class="etiquette carte__etiquette">Moyen</p>
+          <h3 class="carte__titre"><a class="carte__lien" href="/raquettes-ballon-alsace.html">Raquettes au Ballon d’Alsace</a></h3>
+          <ul class="carte__infos">
+            <li class="carte__info">
+              <img src="/assets/icons/calendrier.svg" alt="" width="16" height="16">
+              <time datetime="2027-03-14T08:30">Dim. 14 mars · 8 h 30</time>
+            </li>
+            <li class="carte__info">
+              <img src="/assets/icons/denivele.svg" alt="" width="16" height="16">
+              9 km · 350 m de dénivelé
+            </li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p class="pied__logo">
+      <img class="pied__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </p>
+    <p class="pied__club">Club de randonnée</p>
+    <p class="pied__texte">Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans</p>
+    <p class="pied__texte">permanence le vendredi, 18 h – 20 h</p>
+
+    <ul class="pied__contacts">
+      <li class="pied__contact">
+        <img src="/assets/icons/courriel.svg" alt="Courriel" width="20" height="20">
+        <a class="pied__lien" href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
+      </li>
+      <li class="pied__contact">
+        <img src="/assets/icons/telephone.svg" alt="Téléphone" width="20" height="20">
+        <a class="pied__lien" href="tel:+33353010044">03 53 01 00 44</a>
+      </li>
+    </ul>
+
+    <nav aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a class="pied__lien" href="/sorties.html">Les sorties</a></li>
+        <li><a class="pied__lien" href="/le-club.html">Le club</a></li>
+        <li><a class="pied__lien" href="/contact.html">Contact et adhésion</a></li>
+        <li><a class="pied__lien" href="/mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+
+    <p class="pied__copyright">© 2027 Les Semelles du Lomont — association loi 1901</p>
+  </footer>
+
+</body>
+</html>
