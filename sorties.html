@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Les Semelles du Lomont — Les sorties (sorties.html)
+    Code écrit avec Claude (Anthropic), modèle Claude Opus 5.5.
+    Prompt : « Écris le HTML de la page sorties.html à partir de CONTENU.md et de ma maquette Figma,
+    en n’utilisant que les techniques vues en cours et dans le sujet. »
+    Les techniques utilisées proviennent exclusivement des cours d’hébergement (R113),
+    de développement web (R112), d’intégration (R111) et de celles fournies dans le sujet.
+    L’ensemble du code est relu par Arthis Rouby, puis validé ou confronté.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les sorties — Les Semelles du Lomont, club de randonnée</title>
+  <meta name="description" content="Les six sorties du printemps 2027 du club Les Semelles du Lomont, de mars à mai, du niveau facile au niveau sportif. Filtrez par niveau et par mois.">
+  <link rel="icon" href="/assets/icons/logo-boussole.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a class="entete__logo" href="/">
+      <img class="entete__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </a>
+
+    <button class="entete__bouton" type="button" popovertarget="menu">
+      <img src="/assets/icons/menu.svg" alt="Ouvrir le menu" width="24" height="24">
+    </button>
+
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <button class="menu__fermer" type="button" popovertarget="menu">
+        <img src="/assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+      </button>
+      <ul class="menu__liste">
+        <li><a class="menu__lien" href="/">Accueil</a></li>
+        <li><a class="menu__lien" href="/sorties.html" aria-current="page">Les sorties</a></li>
+        <li><a class="menu__lien" href="/le-club.html">Le club</a></li>
+        <li><a class="menu__lien" href="/contact.html">Contact et adhésion</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <nav class="ariane" aria-label="Fil d’Ariane">
+      <ol class="ariane__liste">
+        <li class="ariane__item"><a class="ariane__lien" href="/">Accueil</a></li>
+        <li class="ariane__item" aria-current="page">Les sorties</li>
+      </ol>
+    </nav>
+
+    <div class="page__intro">
+      <h1 class="page__titre">Les sorties du printemps</h1>
+      <p class="page__chapo">Rendez-vous sur le parking de la Maison des associations, sauf mention contraire. Covoiturage organisé au départ.</p>
+    </div>
+
+    <form class="filtres" action="/sorties.html" method="get">
+      <fieldset class="filtres__groupe">
+        <legend class="filtres__legende">Filtrer les sorties</legend>
+
+        <div class="champ">
+          <label class="champ__label" for="niveau">Niveau</label>
+          <select class="champ__saisie" id="niveau" name="niveau">
+            <option value="">Tous</option>
+            <option value="facile">Facile</option>
+            <option value="moyen">Moyen</option>
+            <option value="sportif">Sportif</option>
+          </select>
+        </div>
+
+        <div class="champ">
+          <label class="champ__label" for="mois">Mois</label>
+          <select class="champ__saisie" id="mois" name="mois">
+            <option value="2027-03">Mars 2027</option>
+            <option value="2027-04">Avril 2027</option>
+            <option value="2027-05">Mai 2027</option>
+          </select>
+        </div>
+
+        <button class="btn btn--principal" type="submit">
+          Filtrer
+          <img src="/assets/icons/fleche.svg" alt="" width="20" height="20">
+        </button>
+      </fieldset>
+    </form>
+
+    <section class="liste-sorties">
+      <h2 class="liste-sorties__compteur">6 sorties ce printemps</h2>
+      <ul class="liste-sorties__liste">
+        <li class="liste-sorties__item">
+          <article class="carte">
+            <div class="bichromie carte__visuel">
+              <img class="bichromie__image" src="/assets/img/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="780" height="517">
+            </div>
+            <div class="carte__contenu">
+              <p class="etiquette carte__etiquette">Moyen</p>
+              <h3 class="carte__titre"><a class="carte__lien" href="/cretes-du-lomont.html">Les crêtes du Lomont</a></h3>
+              <ul class="carte__infos">
+                <li class="carte__info">
+                  <img src="/assets/icons/calendrier.svg" alt="" width="16" height="16">
+                  <time datetime="2027-03-07T09:00">Dim. 7 mars · 9 h</time>
+                </li>
+                <li class="carte__info">
+                  <img src="/assets/icons/denivele.svg" alt="" width="16" height="16">
+                  14 km · 520 m de dénivelé
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="liste-sorties__item">
+          <article class="carte">
+            <div class="bichromie carte__visuel">
+              <img class="bichromie__image" src="/assets/img/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="780" height="1040">
+            </div>
+            <div class="carte__contenu">
+              <p class="etiquette carte__etiquette">Moyen</p>
+              <h3 class="carte__titre"><a class="carte__lien" href="/raquettes-ballon-alsace.html">Raquettes au Ballon d’Alsace</a></h3>
+              <ul class="carte__infos">
+                <li class="carte__info">
+                  <img src="/assets/icons/calendrier.svg" alt="" width="16" height="16">
+                  <time datetime="2027-03-14T08:30">Dim. 14 mars · 8 h 30</time>
+                </li>
+                <li class="carte__info">
+                  <img src="/assets/icons/denivele.svg" alt="" width="16" height="16">
+                  9 km · 350 m de dénivelé
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="liste-sorties__item">
+          <article class="carte">
+            <div class="bichromie carte__visuel">
+              <img class="bichromie__image" src="/assets/img/item-3-le-tour-des-etangs.webp" alt="Un étang bordé d’arbres au printemps" width="780" height="520">
+            </div>
+            <div class="carte__contenu">
+              <p class="etiquette carte__etiquette">Facile</p>
+              <h3 class="carte__titre"><a class="carte__lien">Le tour des étangs</a></h3>
+              <ul class="carte__infos">
+                <li class="carte__info">
+                  <img src="/assets/icons/calendrier.svg" alt="" width="16" height="16">
+                  <time datetime="2027-04-10T14:00">Sam. 10 avr. · 14 h</time>
+                </li>
+                <li class="carte__info">
+                  <img src="/assets/icons/denivele.svg" alt="" width="16" height="16">
+                  7 km · 80 m de dénivelé
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="liste-sorties__item">
+          <article class="carte">
+            <div class="bichromie carte__visuel">
+              <img class="bichromie__image" src="/assets/img/item-4-le-belvedere-de-la-roche.webp" alt="Un randonneur au sommet d’un rocher" width="780" height="1170">
+            </div>
+            <div class="carte__contenu">
+              <p class="etiquette carte__etiquette">Sportif</p>
+              <h3 class="carte__titre"><a class="carte__lien">Le belvédère de la Roche</a></h3>
+              <ul class="carte__infos">
+                <li class="carte__info">
+                  <img src="/assets/icons/calendrier.svg" alt="" width="16" height="16">
+                  <time datetime="2027-04-25T08:00">Dim. 25 avr. · 8 h</time>
+                </li>
+                <li class="carte__info">
+                  <img src="/assets/icons/denivele.svg" alt="" width="16" height="16">
+                  19 km · 900 m de dénivelé
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="liste-sorties__item">
+          <article class="carte">
+            <div class="bichromie carte__visuel">
+              <img class="bichromie__image" src="/assets/img/item-5-balade-nocturne.webp" alt="Des lampes frontales dans une forêt, la nuit" width="780" height="379">
+            </div>
+            <div class="carte__contenu">
+              <p class="etiquette carte__etiquette">Facile</p>
+              <h3 class="carte__titre"><a class="carte__lien">Balade nocturne aux flambeaux</a></h3>
+              <ul class="carte__infos">
+                <li class="carte__info">
+                  <img src="/assets/icons/calendrier.svg" alt="" width="16" height="16">
+                  <time datetime="2027-05-07T21:00">Ven. 7 mai · 21 h</time>
+                </li>
+                <li class="carte__info">
+                  <img src="/assets/icons/denivele.svg" alt="" width="16" height="16">
+                  5 km · 60 m de dénivelé
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="liste-sorties__item">
+          <article class="carte">
+            <div class="bichromie carte__visuel">
+              <img class="bichromie__image" src="/assets/img/item-6-les-gorges-du-doubs.webp" alt="Une rivière encaissée entre des falaises" width="780" height="520">
+            </div>
+            <div class="carte__contenu">
+              <p class="etiquette carte__etiquette">Sportif</p>
+              <h3 class="carte__titre"><a class="carte__lien">Les gorges du Doubs</a></h3>
+              <ul class="carte__infos">
+                <li class="carte__info">
+                  <img src="/assets/icons/calendrier.svg" alt="" width="16" height="16">
+                  <time datetime="2027-05-23T08:00">Dim. 23 mai · 8 h</time>
+                </li>
+                <li class="carte__info">
+                  <img src="/assets/icons/denivele.svg" alt="" width="16" height="16">
+                  17 km · 750 m de dénivelé
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p class="pied__logo">
+      <img class="pied__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </p>
+    <p class="pied__club">Club de randonnée</p>
+    <p class="pied__texte">Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans</p>
+    <p class="pied__texte">permanence le vendredi, 18 h – 20 h</p>
+
+    <ul class="pied__contacts">
+      <li class="pied__contact">
+        <img src="/assets/icons/courriel.svg" alt="Courriel" width="20" height="20">
+        <a class="pied__lien" href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
+      </li>
+      <li class="pied__contact">
+        <img src="/assets/icons/telephone.svg" alt="Téléphone" width="20" height="20">
+        <a class="pied__lien" href="tel:+33353010044">03 53 01 00 44</a>
+      </li>
+    </ul>
+
+    <nav aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a class="pied__lien" href="/sorties.html">Les sorties</a></li>
+        <li><a class="pied__lien" href="/le-club.html">Le club</a></li>
+        <li><a class="pied__lien" href="/contact.html">Contact et adhésion</a></li>
+        <li><a class="pied__lien" href="/mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+
+    <p class="pied__copyright">© 2027 Les Semelles du Lomont — association loi 1901</p>
+  </footer>
+
+</body>
+</html>
