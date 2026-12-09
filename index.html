@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Les Semelles du Lomont — Accueil (index.html)
+    Code écrit avec Claude (Anthropic), modèle Claude Opus 5.5.
+    Prompt : « Écris le HTML de l’accueil à partir de CONTENU.md et de ma maquette Figma,
+    en n’utilisant que les techniques vues en cours et dans le sujet. »
+    Les techniques utilisées proviennent exclusivement des cours d’hébergement (R113),
+    de développement web (R112), d’intégration (R111) et de celles fournies dans le sujet.
+    L’ensemble du code est relu par Arthis Rouby, puis validé ou confronté.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accueil — Les Semelles du Lomont, club de randonnée</title>
+  <meta name="description" content="Club de randonnée à Pont-de-Roide : des sorties encadrées pour tous les niveaux, du sentier facile au grand dénivelé. La première sortie est offerte.">
+  <link rel="icon" href="/assets/icons/logo-boussole.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a class="entete__logo" href="/">
+      <img class="entete__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </a>
+
+    <button class="entete__bouton" type="button" popovertarget="menu">
+      <img src="/assets/icons/menu.svg" alt="Ouvrir le menu" width="24" height="24">
+    </button>
+
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <button class="menu__fermer" type="button" popovertarget="menu">
+        <img src="/assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+      </button>
+      <ul class="menu__liste">
+        <li><a class="menu__lien" href="/" aria-current="page">Accueil</a></li>
+        <li><a class="menu__lien" href="/sorties.html">Les sorties</a></li>
+        <li><a class="menu__lien" href="/le-club.html">Le club</a></li>
+        <li><a class="menu__lien" href="/contact.html">Contact et adhésion</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="accroche">
+      <p class="etiquette accroche__etiquette">Club de randonnée</p>
+      <h1 class="accroche__titre">Le Lomont à vos pieds, un dimanche sur deux.</h1>
+      <p class="accroche__chapo">Des sorties encadrées pour tous les niveaux, du sentier facile au grand dénivelé. Venez marcher avec nous : la première sortie est offerte.</p>
+      <a class="btn btn--principal" href="#prochaines-sorties">
+        Voir les prochaines sorties
+        <img src="/assets/icons/fleche.svg" alt="" width="20" height="20">
+      </a>
+      <div class="bichromie accroche__visuel">
+        <img class="bichromie__image" src="/assets/img/accroche.webp" alt="Des randonneurs au sommet d’une crête, sous un ciel gris" width="780" height="520">
+      </div>
+    </div>
+
+    <section class="sorties">
+      <h2 class="sorties__titre" id="prochaines-sorties">Les prochaines sorties</h2>
+      <p class="sorties__intro">Chaque sortie est encadrée par un animateur diplômé. Inscription obligatoire, au plus tard le vendredi.</p>
+
+      <div class="carrousel">
+        <ul class="carrousel__piste">
+          <li class="carrousel__item">
+            <article class="carte">
+              <div class="bichromie carte__visuel">
+                <img class="bichromie__image" src="/assets/img/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="780" height="517">
+              </div>
+              <div class="carte__contenu">
+                <p class="etiquette carte__etiquette">Moyen</p>
+                <h3 class="carte__titre"><a class="carte__lien" href="/cretes-du-lomont.html">Les crêtes du Lomont</a></h3>
+                <ul class="carte__infos">
+                  <li class="carte__info">
+                    <img src="/assets/icons/calendrier.svg" alt="" width="16" height="16">
+                    <time datetime="2027-03-07T09:00">Dim. 7 mars · 9 h</time>
+                  </li>
+                  <li class="carte__info">
+                    <img src="/assets/icons/denivele.svg" alt="" width="16" height="16">
+                    14 km · 520 m de dénivelé
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li class="carrousel__item">
+            <article class="carte">
+              <div class="bichromie carte__visuel">
+                <img class="bichromie__image" src="/assets/img/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="780" height="1040">
+              </div>
+              <div class="carte__contenu">
+                <p class="etiquette carte__etiquette">Moyen</p>
+                <h3 class="carte__titre"><a class="carte__lien" href="/raquettes-ballon-alsace.html">Raquettes au Ballon d’Alsace</a></h3>
+                <ul class="carte__infos">
+                  <li class="carte__info">
+                    <img src="/assets/icons/calendrier.svg" alt="" width="16" height="16">
+                    <time datetime="2027-03-14T08:30">Dim. 14 mars · 8 h 30</time>
+                  </li>
+                  <li class="carte__info">
+                    <img src="/assets/icons/denivele.svg" alt="" width="16" height="16">
+                    9 km · 350 m de dénivelé
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </li>
+          <li class="carrousel__item">
+            <article class="carte">
+              <div class="bichromie carte__visuel">
+                <img class="bichromie__image" src="/assets/img/item-3-le-tour-des-etangs.webp" alt="Un étang bordé d’arbres au printemps" width="780" height="520">
+              </div>
+              <div class="carte__contenu">
+                <p class="etiquette carte__etiquette">Facile</p>
+                <h3 class="carte__titre"><a class="carte__lien">Le tour des étangs</a></h3>
+                <ul class="carte__infos">
+                  <li class="carte__info">
+                    <img src="/assets/icons/calendrier.svg" alt="" width="16" height="16">
+                    <time datetime="2027-04-10T14:00">Sam. 10 avr. · 14 h</time>
+                  </li>
+                  <li class="carte__info">
+                    <img src="/assets/icons/denivele.svg" alt="" width="16" height="16">
+                    7 km · 80 m de dénivelé
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <div class="carrousel__commandes">
+          <button class="carrousel__bouton" type="button">
+            <img src="/assets/icons/fleche.svg" alt="Sortie précédente" width="24" height="24">
+          </button>
+          <p class="carrousel__compteur">Sortie 1 sur 3</p>
+          <button class="carrousel__bouton" type="button">
+            <img src="/assets/icons/fleche.svg" alt="Sortie suivante" width="24" height="24">
+          </button>
+        </div>
+      </div>
+
+      <a class="btn btn--secondaire" href="/sorties.html">
+        Toutes les sorties du printemps
+        <img src="/assets/icons/fleche.svg" alt="" width="20" height="20">
+      </a>
+    </section>
+
+    <section class="premiere-sortie">
+      <h2 class="premiere-sortie__titre">Votre première sortie</h2>
+      <ol class="etapes">
+        <li class="etapes__item">
+          <h3 class="etapes__titre">Vous vous inscrivez</h3>
+          <p class="etapes__texte">Par le formulaire, ou à la permanence du vendredi soir.</p>
+        </li>
+        <li class="etapes__item">
+          <h3 class="etapes__titre">Vous vous équipez</h3>
+          <p class="etapes__texte">De bonnes chaussures, de l’eau, un vêtement de pluie. On vous dit le reste.</p>
+        </li>
+        <li class="etapes__item">
+          <h3 class="etapes__titre">Vous marchez</h3>
+          <p class="etapes__texte">Au rythme du groupe : personne n’est jamais laissé derrière.</p>
+        </li>
+      </ol>
+    </section>
+
+    <figure class="temoignage">
+      <blockquote class="temoignage__citation">
+        <p>« Je suis arrivée pour une balade de sept kilomètres. Deux ans après, j’ai fait le tour du Mont-Blanc avec le club. »</p>
+      </blockquote>
+      <figcaption class="temoignage__auteur">Isabelle, adhérente depuis 2024</figcaption>
+    </figure>
+
+    <section class="adhesion">
+      <h2 class="adhesion__titre">Adhérer : 35 € par an</h2>
+      <p class="adhesion__texte">L’adhésion comprend la licence et l’assurance fédérales, l’accès à toutes les sorties et le prêt de raquettes et de bâtons.</p>
+      <a class="btn btn--principal" href="/contact.html">
+        Adhérer au club
+        <img src="/assets/icons/fleche.svg" alt="" width="20" height="20">
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p class="pied__logo">
+      <img class="pied__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </p>
+    <p class="pied__club">Club de randonnée</p>
+    <p class="pied__texte">Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans</p>
+    <p class="pied__texte">permanence le vendredi, 18 h – 20 h</p>
+
+    <ul class="pied__contacts">
+      <li class="pied__contact">
+        <img src="/assets/icons/courriel.svg" alt="Courriel" width="20" height="20">
+        <a class="pied__lien" href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
+      </li>
+      <li class="pied__contact">
+        <img src="/assets/icons/telephone.svg" alt="Téléphone" width="20" height="20">
+        <a class="pied__lien" href="tel:+33353010044">03 53 01 00 44</a>
+      </li>
+    </ul>
+
+    <nav aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a class="pied__lien" href="/sorties.html">Les sorties</a></li>
+        <li><a class="pied__lien" href="/le-club.html">Le club</a></li>
+        <li><a class="pied__lien" href="/contact.html">Contact et adhésion</a></li>
+        <li><a class="pied__lien" href="/mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+
+    <p class="pied__copyright">© 2027 Les Semelles du Lomont — association loi 1901</p>
+  </footer>
+
+</body>
+</html>
