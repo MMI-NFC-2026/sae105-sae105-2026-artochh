@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Les Semelles du Lomont — Le club (le-club.html)
+    Code écrit avec Claude (Anthropic), modèle Claude Opus 5.5.
+    Prompt : « Écris le HTML de la page le-club.html à partir de CONTENU.md et de ma maquette Figma,
+    en n’utilisant que les techniques vues en cours et dans le sujet. »
+    Les techniques utilisées proviennent exclusivement des cours d’hébergement (R113),
+    de développement web (R112), d’intégration (R111) et de celles fournies dans le sujet.
+    L’ensemble du code est relu par Arthis Rouby, puis validé ou confronté.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le club — Les Semelles du Lomont, club de randonnée</title>
+  <meta name="description" content="Fondé en 1987 à Pont-de-Roide, le club Les Semelles du Lomont compte 180 adhérents et propose une soixantaine de sorties par an. Son histoire, son équipe, ses partenaires.">
+  <link rel="icon" href="/assets/icons/logo-boussole.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a class="entete__logo" href="/">
+      <img class="entete__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </a>
+
+    <button class="entete__bouton" type="button" popovertarget="menu">
+      <img src="/assets/icons/menu.svg" alt="Ouvrir le menu" width="24" height="24">
+    </button>
+
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <button class="menu__fermer" type="button" popovertarget="menu">
+        <img src="/assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+      </button>
+      <ul class="menu__liste">
+        <li><a class="menu__lien" href="/">Accueil</a></li>
+        <li><a class="menu__lien" href="/sorties.html">Les sorties</a></li>
+        <li><a class="menu__lien" href="/le-club.html" aria-current="page">Le club</a></li>
+        <li><a class="menu__lien" href="/contact.html">Contact et adhésion</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <nav class="ariane" aria-label="Fil d’Ariane">
+      <ol class="ariane__liste">
+        <li class="ariane__item"><a class="ariane__lien" href="/">Accueil</a></li>
+        <li class="ariane__item" aria-current="page">Le club</li>
+      </ol>
+    </nav>
+
+    <div class="page__intro">
+      <h1 class="page__titre">Le club</h1>
+      <p class="page__chapo">Fondé en 1987, le club compte 180 adhérents de 16 à 82 ans et propose une soixantaine de sorties par an, de la balade du samedi au séjour en montagne.</p>
+    </div>
+
+    <figure class="video">
+      <video class="video__lecteur" controls preload="none" width="1280" height="720">
+        <source src="/assets/video/sortie-cretes.mp4" type="video/mp4">
+        <track kind="subtitles" src="/assets/video/sortie-cretes.vtt" srclang="fr" label="Français">
+      </video>
+      <figcaption class="video__legende">Une sortie sur les crêtes — 1 min 30, sous-titrée</figcaption>
+    </figure>
+
+    <section class="histoire">
+      <h2 class="histoire__titre">Notre histoire</h2>
+      <p class="histoire__texte">Le club est né d’un groupe de collègues de l’usine qui marchaient le dimanche matin sur le Lomont. Ils ont balisé leurs premiers sentiers avec des pots de peinture achetés en commun.</p>
+      <p class="histoire__texte">Aujourd’hui, douze animateurs bénévoles encadrent les sorties, le club entretient 40 km de sentiers balisés et organise chaque été une semaine de randonnée en montagne.</p>
+      <figure class="citation">
+        <blockquote class="citation__texte">
+          <p>« On ne vient pas pour aller vite. On vient pour arriver ensemble. »</p>
+        </blockquote>
+        <figcaption class="citation__auteur">— Pierre Jacquot, animateur depuis 1995</figcaption>
+      </figure>
+    </section>
+
+    <section class="equipe">
+      <h2 class="equipe__titre">L’équipe</h2>
+      <ul class="equipe__liste">
+        <li class="equipe__membre">
+          <p class="equipe__nom">Fatou Diallo</p>
+          <p class="equipe__role">Présidente</p>
+        </li>
+        <li class="equipe__membre">
+          <p class="equipe__nom">Pierre Jacquot</p>
+          <p class="equipe__role">Animateur</p>
+        </li>
+        <li class="equipe__membre">
+          <p class="equipe__nom">Romain Bobillier</p>
+          <p class="equipe__role">Responsable des sentiers</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="partenaires">
+      <h2 class="partenaires__titre">Nos partenaires</h2>
+      <ul class="partenaires__liste">
+        <li class="partenaires__item">
+          <img src="/assets/icons/logo-triangle.svg" alt="" width="24" height="24">
+          Sports Montagne 25
+        </li>
+        <li class="partenaires__item">
+          <img src="/assets/icons/logo-soleil.svg" alt="" width="24" height="24">
+          Les Gîtes des Crêtes
+        </li>
+        <li class="partenaires__item">
+          <img src="/assets/icons/logo-coeur.svg" alt="" width="24" height="24">
+          Pharmacie de la Vallée
+        </li>
+        <li class="partenaires__item">
+          <img src="/assets/icons/logo-livre.svg" alt="" width="24" height="24">
+          Office de tourisme du Lomont
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p class="pied__logo">
+      <img class="pied__picto" src="/assets/icons/logo-boussole.svg" alt="" width="24" height="24">
+      Les Semelles du Lomont
+    </p>
+    <p class="pied__club">Club de randonnée</p>
+    <p class="pied__texte">Maison des associations, 12 rue des Forges, 25150 Pont-de-Roide-Vermondans</p>
+    <p class="pied__texte">permanence le vendredi, 18 h – 20 h</p>
+
+    <ul class="pied__contacts">
+      <li class="pied__contact">
+        <img src="/assets/icons/courriel.svg" alt="Courriel" width="20" height="20">
+        <a class="pied__lien" href="mailto:contact@semelles-lomont.fr">contact@semelles-lomont.fr</a>
+      </li>
+      <li class="pied__contact">
+        <img src="/assets/icons/telephone.svg" alt="Téléphone" width="20" height="20">
+        <a class="pied__lien" href="tel:+33353010044">03 53 01 00 44</a>
+      </li>
+    </ul>
+
+    <nav aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a class="pied__lien" href="/sorties.html">Les sorties</a></li>
+        <li><a class="pied__lien" href="/le-club.html">Le club</a></li>
+        <li><a class="pied__lien" href="/contact.html">Contact et adhésion</a></li>
+        <li><a class="pied__lien" href="/mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+
+    <p class="pied__copyright">© 2027 Les Semelles du Lomont — association loi 1901</p>
+  </footer>
+
+</body>
+</html>
