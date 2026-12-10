@@ -990,3 +990,129 @@ a {
 .galerie__visuel {
   aspect-ratio: 1 / 1;
 }
+
+
+/* ---------- Le club ---------- */
+
+.video {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  margin: 0;
+}
+
+/* Fond sombre tant que la vidéo n’est pas chargée (preload="none") */
+.video__lecteur {
+  display: block;
+  width: 100%;
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-surface-sombre);
+}
+
+/* Style « Petit » en texte secondaire */
+.video__legende {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Dans la maquette, tous les blocs de ces sections sont espacés de 24 px */
+.histoire,
+.equipe,
+.partenaires {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+
+/* Citation sur fond sombre ; on retire les marges par défaut de figure et blockquote */
+.citation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  margin: 0;
+  padding: var(--espace-24);
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-surface-sombre);
+  color: var(--couleur-texte-inverse);
+}
+
+/* Style « H3 » */
+.citation__texte {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: var(--taille-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Style « Corps gras » en couleur claire */
+.citation__auteur {
+  font-weight: 700;
+  color: var(--couleur-accent-doux);
+}
+
+.equipe__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.equipe__membre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.equipe__nom {
+  font-weight: 700;
+}
+
+.equipe__role {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Deux logos par ligne : flex-wrap, 24 px entre les lignes, 12 px entre les colonnes */
+.partenaires__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-24) var(--espace-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partenaires__item {
+  display: flex;
+  flex: 1 1 8rem;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-8);
+  padding: var(--espace-12);
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-surface-alt);
+  text-align: center;
+}
+
+/* La pastille ronde de 40 px autour du picto, comme dans la maquette */
+.partenaires__logo {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-accent-doux);
+  object-fit: contain;
+}
+
+.partenaires__nom {
+  font-family: var(--police-titre);
+  font-size: var(--taille-s);
+  font-weight: 600;
+  line-height: 1.15;
+}
