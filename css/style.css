@@ -867,9 +867,10 @@ a {
 
 /* ---------- Fiche de sortie (crêtes du Lomont, raquettes) ---------- */
 
-/* Dans la maquette, les blocs de la fiche et des mentions légales sont plus espacés : 32 px */
+/* Dans la maquette, les blocs de la fiche, des mentions légales et de la 404 sont plus espacés : 32 px */
 .page--fiche,
-.page--mentions {
+.page--mentions,
+.page--erreur {
   gap: var(--espace-32);
 }
 
@@ -1238,4 +1239,65 @@ textarea.champ__saisie {
   gap: var(--espace-8);
   margin: 0;
   padding-left: var(--espace-24);
+}
+
+
+/* ---------- Page 404 ---------- */
+
+/* Étiquette, titre et chapô : 32 px d’écart, comme le reste de la page dans la maquette */
+.page--erreur .page__intro {
+  gap: var(--espace-32);
+}
+
+/* Encart de recherche : même présentation que les filtres de la page Sorties */
+.recherche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  padding: var(--espace-16);
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-surface-alt);
+}
+
+/* Titre h2 dans le HTML, avec l’apparence du style « Corps gras » */
+.recherche__titre {
+  font-family: var(--police-texte);
+  font-size: var(--taille-m);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.recherche__formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+/* Texte d’exemple en gris : 6:1 sur le fond du champ */
+.champ__saisie::placeholder {
+  color: var(--couleur-texte-secondaire);
+}
+
+.reprendre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-32);
+}
+
+/* Style « H3 » */
+.reprendre__titre {
+  font-size: var(--taille-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.reprendre__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
