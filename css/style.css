@@ -618,3 +618,61 @@ a {
   font-weight: 700;
   color: var(--couleur-accent-doux);
 }
+
+
+/* ---------- Sorties : nos niveaux (demande du client, ticket #2) ---------- */
+
+.niveaux {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+}
+
+.niveaux__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Même cadre que la carte de sortie */
+.niveau {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  padding: var(--espace-16) var(--espace-16) var(--espace-24);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-surface);
+}
+
+/* Le nom du niveau est un titre h3, avec l’apparence de l’étiquette */
+.niveau__nom {
+  font-family: var(--police-texte);
+  font-size: var(--taille-s);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.niveau__infos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Style « Corps » : icône de 20 px alignée sur la première ligne */
+.niveau__info {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-8);
+}
+
+.niveau__info img {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}

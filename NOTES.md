@@ -55,6 +55,14 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - **Témoignage** : un `<figure>` sur fond vert sombre, 48 px de marge haute et basse, 16 px entre la citation et l’auteur. Le navigateur met par défaut des marges sur `figure` et `blockquote` (le texte était décalé vers la droite) : je les remets à 0. Citation en Bricolage Grotesque 600, 24 px, couleur crème ; auteur en gras, couleur `--couleur-accent-doux`.
 - **Organisation** : en attendant le carrousel (prévu jeudi par le sujet), les cartes de l’accueil s’affichent l’une sous l’autre, comme sur la page Sorties. Je fais la mise en page du carrousel et son JavaScript en même temps demain, pour ne pas refaire le travail deux fois.
 
+## La demande du client (ticket #2)
+
+- **La demande** : Pierre Jacquot souhaite pouvoir expliquer les trois niveaux sur la page des sorties, entre l'introduction et les filtres.
+- **La présentation** : un bloc par niveau plutôt qu’un tableau. Un tableau de quatre colonnes ne tient pas sur un écran de 360 px ; les blocs se lisent de haut en bas, comme les cartes. Chaque bloc reprend l’étiquette de niveau des cartes, pour que le visiteur fasse le lien entre une sortie et l’explication de son niveau.
+- **Le HTML** : une `<section>` avec un `h2` « Nos niveaux », puis une liste de trois niveaux. Le nom du niveau est un `h3` (il annonce ce qui suit) avec l’apparence de l’étiquette ; les trois informations sont une liste, chacune avec une icône décorative (`alt=""`) puisque le texte dit tout.
+- **Le CSS** : le même cadre que la carte de sortie (fond clair, filet, coins de 12 px), le texte en style « Corps » et en couleur normale pour un bon contraste, des icônes de 20 px.
+- **La clôture** : le commit qui intègre la demande contient `closes #2`, ce qui ferme le ticket sur GitHub.
+
 ## Le défi de ma charte
 
 Charte « Artisanal chaleureux » : des photos en bichromie aux couleurs de la charte. Outils indiqués par le sujet : `filter: grayscale()`, `mix-blend-mode`, conteneur coloré.
