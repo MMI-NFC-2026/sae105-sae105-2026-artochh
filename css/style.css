@@ -537,8 +537,7 @@ a {
   color: var(--couleur-texte-secondaire);
 }
 
-/* Listes de cartes : une colonne en attendant le carrousel (jeudi) */
-.carrousel__piste,
+/* Liste de cartes de la page Sorties : une colonne */
 .liste-sorties__liste {
   display: flex;
   flex-direction: column;
@@ -675,4 +674,81 @@ a {
 .niveau__info img {
   flex-shrink: 0;
   margin-top: 0.15rem;
+}
+
+
+/* ---------- Accueil : le carrousel des prochaines sorties ---------- */
+/* Technique du cours R112 (TP Carrousel) : overflow, flex, scroll-snap, scroll-behavior */
+
+.carrousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+}
+
+/* La piste défile à l’horizontale et s’arrête toujours au début d’une carte */
+.carrousel__piste {
+  display: flex;
+  gap: var(--espace-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+/* Pas de défilement animé si le visiteur a demandé moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .carrousel__piste {
+    scroll-behavior: auto;
+  }
+}
+
+/* Cartes de 280 px comme dans la maquette, toutes à la même hauteur */
+.carrousel__item {
+  display: flex;
+  flex: 0 0 17.5rem;
+  scroll-snap-align: start;
+}
+
+.carrousel__item > .carte {
+  flex: 1;
+}
+
+.carrousel__commandes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Composant « Bouton carrousel » : rond de 48 px, contour 2 px */
+.carrousel__bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--couleur-texte);
+  border-radius: var(--rayon-pilule);
+  background-color: var(--couleur-surface);
+  cursor: pointer;
+  transition: transform var(--duree-mouvement);
+}
+
+.carrousel__bouton:active {
+  transform: scale(0.95);
+}
+
+/* La même flèche, retournée pour « précédent » */
+.carrousel__bouton--precedent img {
+  transform: scaleX(-1);
+}
+
+/* Style « Petit » en texte secondaire */
+.carrousel__compteur {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
 }

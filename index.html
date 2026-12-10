@@ -16,6 +16,7 @@
   <meta name="description" content="Club de randonnée à Pont-de-Roide : des sorties encadrées pour tous les niveaux, du sentier facile au grand dénivelé. La première sortie est offerte.">
   <link rel="icon" href="/assets/icons/logo-boussole.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/src/js/carrousel.js"></script>
 </head>
 <body>
 
@@ -128,11 +129,11 @@
           </li>
         </ul>
         <div class="carrousel__commandes">
-          <button class="carrousel__bouton" type="button">
+          <button class="carrousel__bouton carrousel__bouton--precedent" type="button">
             <img src="/assets/icons/fleche.svg" alt="Sortie précédente" width="24" height="24">
           </button>
-          <p class="carrousel__compteur">Sortie 1 sur 3</p>
-          <button class="carrousel__bouton" type="button">
+          <p class="carrousel__compteur" aria-live="polite">Sortie 1 sur 3</p>
+          <button class="carrousel__bouton carrousel__bouton--suivant" type="button">
             <img src="/assets/icons/fleche.svg" alt="Sortie suivante" width="24" height="24">
           </button>
         </div>

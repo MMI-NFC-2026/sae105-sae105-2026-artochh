@@ -105,6 +105,14 @@ Règle du cours : WebP pour les photos, export 2× plus grand que l’affichage,
 
 ## Le JavaScript
 
+### Le carrousel de l’accueil (`src/js/carrousel.js`)
+
+- **Ce que ça fait** : les trois prochaines sorties défilent à l’horizontale. Les boutons « précédent » et « suivant » avancent d’une carte ; le compteur « Sortie 1 sur 3 » suit la carte visible.
+- **Le CSS fait l’essentiel** (technique du TP Carrousel de R112) : la piste est une ligne flex avec `overflow-x: auto`, `scroll-snap-type: x mandatory` (elle s’arrête toujours au début d’une carte) et `scroll-behavior: smooth`. Sans JavaScript, le carrousel marche encore : on fait défiler au doigt ou au pavé tactile.
+- **Le JavaScript** reprend la méthode de mon TP R112 (`querySelector`, `addEventListener`, `?.`, script en `type="module"`) : un clic appelle `scrollBy` d’une largeur de carte (calculée avec `offsetLeft`, donc juste même si la taille du texte change) ; l’évènement `scroll` met à jour le compteur.
+- **Accessibilité** : les boutons sont de vrais `<button>` avec un texte alternatif (« Sortie précédente », « Sortie suivante »), atteignables au clavier ; le compteur a `aria-live="polite"`, pour qu’un lecteur d’écran annonce la nouvelle position ; le défilement animé est coupé par `prefers-reduced-motion`.
+- **Commentaire** : en tête du fichier, la page concernée et les sources (cours R112 et MDN), comme le demande R112. L’URL complète de la page sera ajoutée à la mise en ligne.
+
 ## L’IA
 
 Outil : Claude (modèle Claude Opus 5.5), connecté à mon fichier Figma.
