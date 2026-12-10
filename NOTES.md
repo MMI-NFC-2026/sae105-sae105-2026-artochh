@@ -56,6 +56,10 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - **Fil d’Ariane** : liste en ligne, style « Petit » en gris ; la barre oblique entre deux niveaux est ajoutée en CSS (`::before`), elle n’est pas dans le HTML.
 - **Champs de formulaire** : un bloc `.champ` réutilisé sur Sorties, Contact et la 404. Étiquette en gras, saisie de 48 px de haut, bordure foncée `--couleur-bordure-champ` (la bordure claire de la charte n’atteignait pas le contraste de 3:1 demandé pour un champ), `font: inherit` pour que les champs prennent la police du site.
 - **Filtres** : un bloc sur fond `--couleur-surface-alt`. Le cadre par défaut du `fieldset` est retiré, mais la `legend` reste, parce qu’elle donne son nom au groupe de champs.
+- **Fiche de sortie** : `<main class="page page--fiche">` reprend le gabarit des pages, avec 32 px entre les blocs comme dans la maquette (modificateur BEM `--fiche`). Les deux fiches ont exactement les mêmes classes : un seul CSS sert aux deux.
+- **Infos pratiques** : le composant Figma devient une liste sur fond `--couleur-surface-alt`, 24 px de marge intérieure ; chaque intitulé a le style « Étiquette » en gris, chaque valeur le style « Corps gras ».
+- **« À prévoir »** : c’est un `h2` dans le HTML (une section de même niveau que « Le parcours »), mais la maquette lui donne le style H3 : je garde la bonne hiérarchie et je change seulement l’apparence en CSS.
+- **Galerie** : deux photos carrées côte à côte (`aspect-ratio: 1 / 1`), 8 px entre elles, toujours en bichromie.
 - **Témoignage** : un `<figure>` sur fond vert sombre, 48 px de marge haute et basse, 16 px entre la citation et l’auteur. Le navigateur met par défaut des marges sur `figure` et `blockquote` (le texte était décalé vers la droite) : je les remets à 0. Citation en Bricolage Grotesque 600, 24 px, couleur crème ; auteur en gras, couleur `--couleur-accent-doux`.
 - **Organisation** : en attendant le carrousel (prévu jeudi par le sujet), les cartes de l’accueil s’affichent l’une sous l’autre, comme sur la page Sorties. Je fais la mise en page du carrousel et son JavaScript en même temps demain, pour ne pas refaire le travail deux fois.
 

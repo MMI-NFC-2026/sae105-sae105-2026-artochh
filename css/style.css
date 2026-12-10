@@ -863,3 +863,130 @@ a {
   font-weight: 600;
   line-height: 1.2;
 }
+
+
+/* ---------- Fiche de sortie (crêtes du Lomont, raquettes) ---------- */
+
+/* Dans la maquette, les blocs de la fiche sont plus espacés : 32 px */
+.page--fiche {
+  gap: var(--espace-32);
+}
+
+.fiche__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+/* Style « Chapô » */
+.fiche__chapo {
+  font-size: var(--taille-l);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+.fiche__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  margin: 0;
+}
+
+/* Style « Petit » en texte secondaire */
+.fiche__legende {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Composant « Infos pratiques » : bloc sur fond alterné */
+.infos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  margin: 0;
+  padding: var(--espace-24);
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-surface-alt);
+  list-style: none;
+}
+
+.infos__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+/* Style « Étiquette » en texte secondaire */
+.infos__label {
+  font-size: var(--taille-s);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Style « Corps gras » */
+.infos__valeur {
+  font-weight: 700;
+}
+
+.parcours,
+.galerie,
+.autre-sortie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+}
+
+.parcours__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Coche à 12 px du texte, alignée sur la première ligne */
+.parcours__etape {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-12);
+}
+
+.parcours__etape img {
+  flex-shrink: 0;
+}
+
+.prevoir {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+/* Titre h2 dans le HTML, avec l’apparence du style « H3 » de la maquette */
+.prevoir__titre {
+  font-size: var(--taille-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Deux photos carrées côte à côte, 8 px entre elles */
+.galerie__liste {
+  display: flex;
+  gap: var(--espace-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galerie__item {
+  flex: 1;
+}
+
+.galerie__visuel {
+  aspect-ratio: 1 / 1;
+}
