@@ -1116,3 +1116,106 @@ a {
   font-weight: 600;
   line-height: 1.15;
 }
+
+
+/* ---------- Contact : formulaire ---------- */
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+
+/* Aide sous le champ courriel : style « Petit » en texte secondaire */
+.champ__aide {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Le message ne s’agrandit qu’en hauteur, pour ne pas sortir de l’écran */
+textarea.champ__saisie {
+  resize: vertical;
+}
+
+.consentement {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-12);
+}
+
+/* Case de 24 px comme dans la maquette, cochée à la couleur de la charte */
+.consentement__case {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--couleur-accent);
+}
+
+.consentement__label {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+}
+
+
+/* ---------- Contact : nous trouver et plan d’accès ---------- */
+
+.trouver {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+
+.trouver__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Icône de 16 px à 8 px du texte, calée sur la première ligne */
+.trouver__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-8);
+}
+
+.trouver__item img {
+  flex-shrink: 0;
+  margin-top: var(--espace-4);
+}
+
+/* Texte foncé : l’orange sur fond clair n’atteint pas 4,5:1 pour un texte courant */
+.trouver__lien {
+  color: var(--couleur-texte);
+}
+
+/* Encart « Plan d’accès » : contenu centré sur fond alterné */
+.plan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-12);
+  padding: var(--espace-24);
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-surface-alt);
+  text-align: center;
+}
+
+.plan__carte {
+  display: block;
+  width: 100%;
+  border-radius: var(--rayon-carte);
+}
+
+/* Style « Corps gras » */
+.plan__adresse {
+  font-weight: 700;
+}
+
+.plan .btn {
+  align-self: center;
+}
