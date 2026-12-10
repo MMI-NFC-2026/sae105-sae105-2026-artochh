@@ -120,6 +120,14 @@ Règle du cours : WebP pour les photos, export 2× plus grand que l’affichage,
 
 ## Le JavaScript
 
+### Le menu principal (`src/js/menu.js`)
+
+- **Ce que ça fait** : le bouton « Ouvrir le menu » déploie un panneau plein écran ; la croix, la touche Échap ou un lien le referment. Pendant qu’il est ouvert, la page derrière ne défile plus.
+- **Le HTML fait l’essentiel** : le menu est un `popover` ouvert par un bouton `popovertarget`. Sans une ligne de JavaScript, il s’ouvre et se ferme au clavier, la touche Échap marche, le focus revient sur le bouton à la fermeture, et le navigateur indique au lecteur d’écran si le menu est ouvert ou fermé.
+- **Le JavaScript** ajoute ce que le HTML ne sait pas faire : il écoute l’évènement `toggle` du menu et pose ou retire la classe `sans-defilement` sur `<body>` (`overflow: hidden`). Même écriture que mon TP R112 (`querySelector`, `addEventListener`, `?.`, script en `type="module"`).
+- **La transition** : à l’ouverture, le panneau descend de 1 rem en apparaissant (`@keyframes`, comme l’animation de la lightbox du TP R112). Sa durée est la variable `--duree-mouvement`, remise à 0 par `prefers-reduced-motion`.
+- **Commentaire** : en tête du fichier, la page concernée et les sources, comme le demande R112.
+
 ### Le carrousel de l’accueil (`src/js/carrousel.js`)
 
 - **Ce que ça fait** : les trois prochaines sorties défilent à l’horizontale. Les boutons « précédent » et « suivant » avancent d’une carte ; le compteur « Sortie 1 sur 3 » suit la carte visible.

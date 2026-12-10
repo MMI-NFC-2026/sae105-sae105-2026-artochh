@@ -236,6 +236,24 @@ a {
   color: var(--couleur-texte-inverse);
 }
 
+/* Ouverture : le panneau descend en apparaissant (même technique que la lightbox du TP R112).
+   La durée vient de la variable : 0 s si le visiteur a demandé moins de mouvement */
+.menu:popover-open {
+  animation: menu-ouverture var(--duree-mouvement) ease-out;
+}
+
+@keyframes menu-ouverture {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
+/* Classe posée par src/js/menu.js : la page derrière le menu ouvert ne défile plus */
+.sans-defilement {
+  overflow: hidden;
+}
+
 /* La croix reste à la place du bouton menu */
 .menu__fermer {
   margin-top: var(--espace-8);
