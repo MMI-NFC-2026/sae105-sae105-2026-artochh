@@ -537,11 +537,11 @@ a {
   color: var(--couleur-texte-secondaire);
 }
 
-/* Liste de cartes de la page Sorties : une colonne */
+/* Liste de cartes de la page Sorties : une colonne, 24 px entre les cartes */
 .liste-sorties__liste {
   display: flex;
   flex-direction: column;
-  gap: var(--espace-16);
+  gap: var(--espace-24);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -751,4 +751,115 @@ a {
   font-size: var(--taille-s);
   line-height: 1.45;
   color: var(--couleur-texte-secondaire);
+}
+
+
+/* ---------- Pages intérieures : gabarit commun ---------- */
+/* Toutes les pages sauf l’accueil : une colonne, comme le cadre « contenu » de la maquette */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: var(--espace-16) var(--espace-24) var(--espace-48);
+}
+
+/* Fil d’Ariane : style « Petit » en texte secondaire */
+.ariane__liste {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* La barre oblique entre deux niveaux, comme dans la maquette */
+.ariane__item + .ariane__item::before {
+  content: "/";
+  margin-inline: var(--espace-8);
+}
+
+.ariane__lien {
+  color: inherit;
+}
+
+.page__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+
+/* Style « Chapô » */
+.page__chapo {
+  font-size: var(--taille-l);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+
+/* ---------- Champs de formulaire (sorties, contact, 404) ---------- */
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+/* Style « Corps gras » */
+.champ__label {
+  font-weight: 700;
+}
+
+/* Bordure foncée (--couleur-bordure-champ) : contraste de 3:1 au moins avec le fond */
+.champ__saisie {
+  min-height: 48px;
+  padding: var(--espace-8) var(--espace-12);
+  border: 1.5px solid var(--couleur-bordure-champ);
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+  font: inherit;
+}
+
+
+/* ---------- Sorties : filtres et liste ---------- */
+
+.filtres {
+  padding: var(--espace-16);
+  border-radius: var(--rayon-carte);
+  background-color: var(--couleur-surface-alt);
+}
+
+/* On retire le cadre par défaut du fieldset ; la légende reste lue par les lecteurs d’écran */
+.filtres__groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* La légende ne suit pas le « gap » du fieldset : on lui donne sa marge */
+.filtres__legende {
+  margin-bottom: var(--espace-12);
+  padding: 0;
+  font-weight: 700;
+}
+
+.liste-sorties {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+
+/* Style « H3 » de la maquette */
+.liste-sorties__compteur {
+  font-size: var(--taille-xl);
+  font-weight: 600;
+  line-height: 1.2;
 }
