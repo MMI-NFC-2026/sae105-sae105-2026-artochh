@@ -867,8 +867,9 @@ a {
 
 /* ---------- Fiche de sortie (crêtes du Lomont, raquettes) ---------- */
 
-/* Dans la maquette, les blocs de la fiche sont plus espacés : 32 px */
-.page--fiche {
+/* Dans la maquette, les blocs de la fiche et des mentions légales sont plus espacés : 32 px */
+.page--fiche,
+.page--mentions {
   gap: var(--espace-32);
 }
 
@@ -1188,7 +1189,7 @@ textarea.champ__saisie {
   margin-top: var(--espace-4);
 }
 
-/* Texte foncé : l’orange sur fond clair n’atteint pas 4,5:1 pour un texte courant */
+/* Couleur texte comme dans la maquette (l’orange passerait aussi : 4,84:1 sur ce fond) */
 .trouver__lien {
   color: var(--couleur-texte);
 }
@@ -1218,4 +1219,23 @@ textarea.champ__saisie {
 
 .plan .btn {
   align-self: center;
+}
+
+
+/* ---------- Mentions légales ---------- */
+
+/* Chaque rubrique : titre H2 puis texte, 12 px d’écart */
+.mentions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+/* Liste des crédits : on garde les puces, 8 px entre les lignes */
+.mentions__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  margin: 0;
+  padding-left: var(--espace-24);
 }
