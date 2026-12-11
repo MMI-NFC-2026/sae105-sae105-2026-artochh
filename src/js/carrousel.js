@@ -7,7 +7,7 @@
 */
 
 // *** CARROUSEL ***
-// Page : https://arthisrouby.fr/ (accueil), section « Les prochaines sorties »
+// Page : https://sae105.arthisrouby.fr/ (accueil), section « Les prochaines sorties »
 // Sources :
 // - cours R112, TP Carrousel : défilement horizontal en CSS (overflow, scroll-snap, scroll-behavior)
 // - scrollBy : https://developer.mozilla.org/fr/docs/Web/API/Element/scrollBy

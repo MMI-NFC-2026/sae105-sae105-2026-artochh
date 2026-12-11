@@ -7,7 +7,7 @@
 */
 
 // *** MENU ***
-// Pages : toutes les pages du site, de https://arthisrouby.fr/ à https://arthisrouby.fr/404.html (menu de l’en-tête)
+// Pages : toutes les pages du site, de https://sae105.arthisrouby.fr/ à https://sae105.arthisrouby.fr/404.html (menu de l’en-tête)
 // Le menu s’ouvre et se ferme sans JavaScript (attribut popover, vu en R111 TP 3) :
 // bouton menu, croix, touche Échap, retour du focus sur le bouton.
 // Le JavaScript ajoute le blocage du défilement de la page pendant que le menu est ouvert.

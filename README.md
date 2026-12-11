@@ -12,7 +12,7 @@
 
 - **Nom** : Arthis ROUBY
 - **Groupe** : MMI 1A2
-- **URL du site** : https://arthisrouby.fr
+- **URL du site** : https://sae105.arthisrouby.fr
 - **URL Figma** : https://www.figma.com/design/Z4nacXM6gpX3VIDsBo1yYm
 
 Les quatre champs sont obligatoires. Complète l’adresse de ton site dès ta première mise en ligne.
