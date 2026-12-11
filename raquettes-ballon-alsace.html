@@ -17,6 +17,7 @@
   <link rel="icon" href="/assets/icons/logo-boussole.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <script type="module" src="/src/js/menu.js"></script>
+  <script type="module" src="/src/js/visionneuse.js"></script>
 </head>
 <body>
 
@@ -60,9 +61,9 @@
     </div>
 
     <figure class="fiche__figure">
-      <div class="bichromie fiche__visuel">
-        <img class="bichromie__image" src="/assets/img/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="780" height="1040">
-      </div>
+      <button class="bichromie fiche__visuel visionneuse__declencheur" type="button" data-full-img="/assets/img/item-2-raquettes-grand.webp" aria-label="Agrandir la photo : Des randonneurs en raquettes dans la neige">
+        <img class="bichromie__image" src="/assets/img/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="624" height="832">
+      </button>
       <figcaption class="fiche__legende">Sur les hauteurs du Ballon, après la forêt.</figcaption>
     </figure>
 
@@ -125,14 +126,14 @@
       <h2 class="galerie__titre">En images</h2>
       <ul class="galerie__liste">
         <li class="galerie__item">
-          <div class="bichromie galerie__visuel">
-            <img class="bichromie__image" src="/assets/img/fiche-2-galerie-1.webp" alt="Des traces de raquettes dans une forêt enneigée" width="400" height="269">
-          </div>
+          <button class="bichromie galerie__visuel visionneuse__declencheur" type="button" data-full-img="/assets/img/fiche-2-galerie-1-grand.webp" aria-label="Agrandir la photo : Des traces de raquettes dans une forêt enneigée">
+            <img class="bichromie__image" src="/assets/img/fiche-2-galerie-1.webp" alt="Des traces de raquettes dans une forêt enneigée" width="453" height="304">
+          </button>
         </li>
         <li class="galerie__item">
-          <div class="bichromie galerie__visuel">
-            <img class="bichromie__image" src="/assets/img/fiche-2-galerie-2.webp" alt="Un thermos et des gants posés sur la neige" width="400" height="266">
-          </div>
+          <button class="bichromie galerie__visuel visionneuse__declencheur" type="button" data-full-img="/assets/img/fiche-2-galerie-2-grand.webp" aria-label="Agrandir la photo : Un thermos et des gants posés sur la neige">
+            <img class="bichromie__image" src="/assets/img/fiche-2-galerie-2.webp" alt="Un thermos et des gants posés sur la neige" width="457" height="304">
+          </button>
         </li>
       </ul>
     </section>
@@ -141,7 +142,7 @@
       <h2 class="autre-sortie__titre">Une autre sortie ?</h2>
       <article class="carte">
         <div class="bichromie carte__visuel">
-          <img class="bichromie__image" src="/assets/img/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="780" height="517">
+          <img class="bichromie__image" src="/assets/img/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="624" height="413">
         </div>
         <div class="carte__contenu">
           <p class="etiquette carte__etiquette">Moyen</p>
@@ -159,6 +160,27 @@
         </div>
       </article>
     </section>
+
+    <dialog class="visionneuse" id="visionneuse" aria-label="Photo agrandie">
+      <button class="visionneuse__fermer" type="button">
+        <img src="/assets/icons/fermer-clair.svg" alt="Fermer la photo" width="24" height="24">
+      </button>
+      <figure class="visionneuse__figure">
+        <div class="bichromie visionneuse__cadre">
+          <img class="bichromie__image visionneuse__image" src="/assets/img/item-2-raquettes-grand.webp" alt="">
+        </div>
+        <figcaption class="visionneuse__legende"></figcaption>
+      </figure>
+      <div class="visionneuse__commandes">
+        <button class="visionneuse__bouton visionneuse__bouton--precedent" type="button">
+          <img src="/assets/icons/fleche.svg" alt="Photo précédente" width="24" height="24">
+        </button>
+        <p class="visionneuse__compteur" aria-live="polite">Photo 1 sur 3</p>
+        <button class="visionneuse__bouton visionneuse__bouton--suivant" type="button">
+          <img src="/assets/icons/fleche.svg" alt="Photo suivante" width="24" height="24">
+        </button>
+      </div>
+    </dialog>
 
   </main>
 

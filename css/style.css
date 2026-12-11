@@ -741,7 +741,8 @@ a {
 }
 
 /* Composant « Bouton carrousel » : rond de 48 px, contour 2 px */
-.carrousel__bouton {
+.carrousel__bouton,
+.visionneuse__bouton {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -755,12 +756,14 @@ a {
   transition: transform var(--duree-mouvement);
 }
 
-.carrousel__bouton:active {
+.carrousel__bouton:active,
+.visionneuse__bouton:active {
   transform: scale(0.95);
 }
 
 /* La même flèche, retournée pour « précédent » */
-.carrousel__bouton--precedent img {
+.carrousel__bouton--precedent img,
+.visionneuse__bouton--precedent img {
   transform: scaleX(-1);
 }
 
@@ -1318,4 +1321,98 @@ textarea.champ__saisie {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+
+/* ---------- Fiches : photos agrandies (ticket #3) ---------- */
+/* Même technique que la lightbox du TP R112 : <dialog>, showModal(), ::backdrop, @keyframes */
+
+/* La photo de la fiche devient un bouton : on garde l’apparence de la bichromie */
+.visionneuse__declencheur {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+}
+
+/* La visionneuse couvre tout l’écran, comme l’état « photo agrandie » de la maquette */
+.visionneuse {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--espace-8) var(--espace-12) var(--espace-24);
+  border: 0;
+  background-color: var(--couleur-surface-sombre);
+  color: var(--couleur-texte-inverse);
+}
+
+.visionneuse[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: visionneuse-ouverture var(--duree-mouvement) ease-out;
+}
+
+@keyframes visionneuse-ouverture {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.visionneuse::backdrop {
+  background-color: var(--couleur-surface-sombre);
+}
+
+/* Bouton fermer : rond de 48 px, contour clair, en haut à droite */
+.visionneuse__fermer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--couleur-texte-inverse);
+  border-radius: var(--rayon-pilule);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.visionneuse__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  margin: 0;
+}
+
+/* Dans la visionneuse, la photo garde son format d’origine (pas de recadrage) */
+.visionneuse__cadre {
+  aspect-ratio: auto;
+}
+
+.visionneuse__image {
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+/* Style « Petit » en couleur claire */
+.visionneuse__legende,
+.visionneuse__compteur {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+}
+
+.visionneuse__commandes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Sur fond sombre, l’anneau de focus passe en couleur claire */
+.visionneuse :focus-visible {
+  outline-color: var(--couleur-accent-doux);
 }

@@ -17,6 +17,7 @@
   <link rel="icon" href="/assets/icons/logo-boussole.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <script type="module" src="/src/js/menu.js"></script>
+  <script type="module" src="/src/js/visionneuse.js"></script>
 </head>
 <body>
 
@@ -60,9 +61,9 @@
     </div>
 
     <figure class="fiche__figure">
-      <div class="bichromie fiche__visuel">
-        <img class="bichromie__image" src="/assets/img/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="780" height="517">
-      </div>
+      <button class="bichromie fiche__visuel visionneuse__declencheur" type="button" data-full-img="/assets/img/item-1-les-cretes-du-lomont-grand.webp" aria-label="Agrandir la photo : Une crête boisée, vue sur une vallée">
+        <img class="bichromie__image" src="/assets/img/item-1-les-cretes-du-lomont.webp" alt="Une crête boisée, vue sur une vallée" width="624" height="413">
+      </button>
       <figcaption class="fiche__legende">Sur la crête, à mi-parcours : la vallée du Doubs en contrebas.</figcaption>
     </figure>
 
@@ -125,14 +126,14 @@
       <h2 class="galerie__titre">En images</h2>
       <ul class="galerie__liste">
         <li class="galerie__item">
-          <div class="bichromie galerie__visuel">
-            <img class="bichromie__image" src="/assets/img/fiche-1-galerie-1.webp" alt="Un groupe de randonneurs sur un sentier forestier" width="400" height="600">
-          </div>
+          <button class="bichromie galerie__visuel visionneuse__declencheur" type="button" data-full-img="/assets/img/fiche-1-galerie-1-grand.webp" aria-label="Agrandir la photo : Un groupe de randonneurs sur un sentier forestier">
+            <img class="bichromie__image" src="/assets/img/fiche-1-galerie-1.webp" alt="Un groupe de randonneurs sur un sentier forestier" width="304" height="456">
+          </button>
         </li>
         <li class="galerie__item">
-          <div class="bichromie galerie__visuel">
-            <img class="bichromie__image" src="/assets/img/fiche-1-galerie-2.webp" alt="Une pause pique-nique face à la vue" width="400" height="400">
-          </div>
+          <button class="bichromie galerie__visuel visionneuse__declencheur" type="button" data-full-img="/assets/img/fiche-1-galerie-2-grand.webp" aria-label="Agrandir la photo : Une pause pique-nique face à la vue">
+            <img class="bichromie__image" src="/assets/img/fiche-1-galerie-2.webp" alt="Une pause pique-nique face à la vue" width="304" height="304">
+          </button>
         </li>
       </ul>
     </section>
@@ -141,7 +142,7 @@
       <h2 class="autre-sortie__titre">Une autre sortie ?</h2>
       <article class="carte">
         <div class="bichromie carte__visuel">
-          <img class="bichromie__image" src="/assets/img/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="780" height="1040">
+          <img class="bichromie__image" src="/assets/img/item-2-raquettes.webp" alt="Des randonneurs en raquettes dans la neige" width="624" height="832">
         </div>
         <div class="carte__contenu">
           <p class="etiquette carte__etiquette">Moyen</p>
@@ -159,6 +160,27 @@
         </div>
       </article>
     </section>
+
+    <dialog class="visionneuse" id="visionneuse" aria-label="Photo agrandie">
+      <button class="visionneuse__fermer" type="button">
+        <img src="/assets/icons/fermer-clair.svg" alt="Fermer la photo" width="24" height="24">
+      </button>
+      <figure class="visionneuse__figure">
+        <div class="bichromie visionneuse__cadre">
+          <img class="bichromie__image visionneuse__image" src="/assets/img/item-1-les-cretes-du-lomont-grand.webp" alt="">
+        </div>
+        <figcaption class="visionneuse__legende"></figcaption>
+      </figure>
+      <div class="visionneuse__commandes">
+        <button class="visionneuse__bouton visionneuse__bouton--precedent" type="button">
+          <img src="/assets/icons/fleche.svg" alt="Photo précédente" width="24" height="24">
+        </button>
+        <p class="visionneuse__compteur" aria-live="polite">Photo 1 sur 3</p>
+        <button class="visionneuse__bouton visionneuse__bouton--suivant" type="button">
+          <img src="/assets/icons/fleche.svg" alt="Photo suivante" width="24" height="24">
+        </button>
+      </div>
+    </dialog>
 
   </main>
 

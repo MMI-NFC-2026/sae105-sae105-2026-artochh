@@ -78,6 +78,17 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - **Le CSS** : le même cadre que la carte de sortie (fond clair, filet, coins de 12 px), le texte en style « Corps » et en couleur normale pour un bon contraste, des icônes de 20 px.
 - **La clôture** : le commit qui intègre la demande contient `closes #2`, ce qui ferme le ticket sur GitHub.
 
+## La demande du client (ticket #3)
+
+- **La demande** : Romain Bobillier veut que chaque photo des deux fiches (la grande et celles de la galerie) s’ouvre en grand par-dessus la page, avec des boutons « précédente », « suivante » et « fermer », et la légende sous la photo quand elle en a une. Je l’ai d’abord reportée dans la maquette (un cadre « cretes-du-lomont — photo agrandie », état ouvert), puis dans le site.
+- **La maquette** : fond `couleur/surface-sombre` plein écran comme le menu ouvert, bouton fermer rond en haut à droite, photo en bichromie au centre avec sa légende, puis les instances du composant « Bouton carrousel » et un compteur en bas.
+- **Le HTML** : chaque photo devient un vrai `<button>` (il s’ouvre à la souris, au doigt et au clavier) avec un `aria-label` « Agrandir la photo : … » et l’adresse de la grande image dans `data-full-img`, comme dans le TP lightbox. La visionneuse est un `<dialog>` placé une fois en bas de chaque fiche.
+- **Le JavaScript** (`src/js/visionneuse.js`) reprend le TP lightbox (`showModal`, `close`, `dataset`) et ajoute la navigation : précédente / suivante (après la dernière photo, on revient à la première), la légende reprise du `<figcaption>` quand il existe, le compteur annoncé aux lecteurs d’écran (`aria-live`), et le blocage du défilement de la page comme pour le menu.
+- **Revenir au même endroit** : `showModal` ne fait pas défiler la page, et à la fermeture (bouton ou Échap) le navigateur remet le focus sur la photo qu’on avait ouverte.
+- **Le CSS** : la visionneuse couvre l’écran, `::backdrop` sombre, animation d’ouverture en `@keyframes` (coupée par `prefers-reduced-motion`), la photo garde son format d’origine (`aspect-ratio: auto`) et reste en bichromie. Les boutons précédente / suivante partagent les règles des boutons du carrousel.
+- **Les images** : la fiche affiche la photo en 2× de sa taille (624 ou 304 px) ; la visionneuse charge une version `-grand.webp` de 720 px, seulement quand on l’ouvre.
+- **La clôture** : le commit contient `closes #3`.
+
 ## Le défi de ma charte
 
 Charte « Artisanal chaleureux » : des photos en bichromie aux couleurs de la charte. Outils indiqués par le sujet : `filter: grayscale()`, `mix-blend-mode`, conteneur coloré.
@@ -98,21 +109,24 @@ Charte « Artisanal chaleureux » : des photos en bichromie aux couleurs de la c
 
 Règle du cours : WebP pour les photos, export 2× plus grand que l’affichage, compression forte, moins de 200 Ko de médias par page.
 
-| Photo | Original (JPEG 1920 px) | WebP qualité 45 |
-|---|---|---|
-| accroche | 407 Ko | 21 Ko (780 px) |
-| item-1-les-cretes-du-lomont | 308 Ko | 28 Ko (780 px) |
-| item-2-raquettes | 535 Ko | 65 Ko (780 px) |
-| item-3-le-tour-des-etangs | 961 Ko | 86 Ko (780 px) |
-| item-4-le-belvedere-de-la-roche | 306 Ko | 36 Ko (780 px) |
-| item-5-balade-nocturne | 89 Ko | 5 Ko (780 px) |
-| item-6-les-gorges-du-doubs | 648 Ko | 48 Ko (780 px) |
-| fiche-1-galerie-1 | 1 031 Ko | 58 Ko (400 px) |
-| fiche-1-galerie-2 | 1 145 Ko | 19 Ko (400 px) |
-| fiche-2-galerie-1 | 752 Ko | 19 Ko (400 px) |
-| fiche-2-galerie-2 | 369 Ko | 7 Ko (400 px) |
-| **Total** | **6,4 Mo** | **391 Ko** |
+Première version : toutes les photos en 780 px (cartes, fiches) ou 400 px (galerie), qualité 45, pour 391 Ko. En relisant la règle du cours, ce n’était pas exactement 2× ; l’export depuis Figma ne marchait pas (le filtre de bichromie gênait). Je les ai refaites depuis les originaux JPEG **au double de leur taille d’affichage** sur un écran de 360 px.
 
+| Photo | Affichée à | Original (JPEG) | WebP 2× (qualité 50) |
+|---|---|---|---|
+| accroche | 312 px de large | 407 Ko | 15 Ko (624 px) |
+| item-1-les-cretes-du-lomont | 312 px | 308 Ko | 22 Ko (624 px) |
+| item-2-raquettes | 312 px | 535 Ko | 49 Ko (624 px) |
+| item-3-le-tour-des-etangs | 312 px | 961 Ko | 60 Ko (624 px) |
+| item-4-le-belvedere-de-la-roche | 312 px | 306 Ko | 27 Ko (624 px) |
+| item-5-balade-nocturne | 312 px | 89 Ko | 4 Ko (624 px) |
+| item-6-les-gorges-du-doubs | 312 px | 648 Ko | 33 Ko (624 px) |
+| fiche-1-galerie-1 | carré de 152 px | 1 031 Ko | 35 Ko (304 px de petit côté) |
+| fiche-1-galerie-2 | carré de 152 px | 1 145 Ko | 12 Ko (304 px) |
+| fiche-2-galerie-1 | carré de 152 px | 752 Ko | 25 Ko (304 px) |
+| fiche-2-galerie-2 | carré de 152 px | 369 Ko | 9 Ko (304 px) |
+| **Total** | | **6,4 Mo** | **291 Ko** (au lieu de 391 Ko) |
+
+- **Grandes versions pour les photos agrandies (ticket #3)** : les 6 photos des fiches ont une version `-grand.webp` de 720 px de large (2× un écran de 360 px), qualité 45 : de 21 à 181 Ko. Elles ne sont téléchargées que si l’on ouvre la photo, donc elles ne comptent pas dans le poids de la page au chargement.
 - **Plan d’accès** : capture d’OpenStreetMap recadrée en 780 × 520, WebP qualité 60 (et non 45 comme les photos, pour garder les noms de rues lisibles) : 20 Ko.
 - **Vidéo** (Alex Moliski, Pexels) : fournie en 4K, 60 images/s, 24,5 Mo pour 6 secondes. Réduite en 960 × 540, 30 images/s, sans piste son : 0,6 Mo.
 - Les originaux sont gardés à part (`assets/img/jpg/`, `assets/video/original/`) et ne sont chargés par aucune page.
