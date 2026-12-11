@@ -7,7 +7,8 @@
 */
 
 // *** VISIONNEUSE ***
-// Pages : /cretes-du-lomont.html et /raquettes-ballon-alsace.html (photo de la fiche et galerie)
+// Pages : https://arthisrouby.fr/cretes-du-lomont.html et https://arthisrouby.fr/raquettes-ballon-alsace.html
+// (photo de la fiche et photos de la galerie)
 // Sources :
 // - cours R112, TP lightbox : <dialog>, showModal(), close(), attribut data-full-img lu par dataset
 // - showModal : https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal

@@ -52,7 +52,8 @@
 
     <section class="recherche">
       <h2 class="recherche__titre">Rechercher sur le site</h2>
-      <form class="recherche__formulaire" method="get">
+      <form class="recherche__formulaire" action="https://duckduckgo.com/" method="get">
+        <input type="hidden" name="sites" value="arthisrouby.fr">
         <div class="champ">
           <label class="champ__label" for="mot-cle">Mot-clé</label>
           <input class="champ__saisie" type="search" id="mot-cle" name="q" placeholder="Une sortie, un lieu, un niveau…">

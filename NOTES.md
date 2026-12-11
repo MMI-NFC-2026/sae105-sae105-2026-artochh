@@ -89,6 +89,14 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - **Les images** : la fiche affiche la photo en 2× de sa taille (624 ou 304 px) ; la visionneuse charge une version `-grand.webp` de 720 px, seulement quand on l’ouvre.
 - **La clôture** : le commit contient `closes #3`.
 
+## La mise en ligne
+
+- **Hébergement** : Netlify, relié au dépôt GitHub, publié une seule fois le vendredi après-midi (chaque commit relié consomme des crédits). Pas de build : le site est servi depuis la racine du dépôt, ce qui fait marcher les chemins absolus (`/assets/…`, `/css/…`).
+- **Nom de domaine** : `arthisrouby.fr`, chez Infomaniak. Dans sa zone DNS : un enregistrement A sur le domaine nu vers le répartiteur de charge de Netlify (75.2.60.5) et un CNAME `www` vers l’adresse netlify.app du site. Netlify fournit ensuite le certificat HTTPS.
+- **Page 404** : le fichier `404.html` à la racine ; Netlify le renvoie tout seul pour toute adresse qui n’existe pas.
+- **Formulaire de contact** : `name="contact"` et `data-netlify="true"` sur le `<form>` ; Netlify le détecte à la publication et range les messages dans l’onglet Forms, sans serveur à écrire.
+- **Recherche de la 404** : le formulaire envoie le mot-clé à DuckDuckGo (`action="https://duckduckgo.com/"`), avec un champ caché `sites` qui limite les résultats à `arthisrouby.fr`. Un site statique n’a pas de moteur de recherche à lui ; cette solution marche dès que le site est indexé.
+
 ## Le défi de ma charte
 
 Charte « Artisanal chaleureux » : des photos en bichromie aux couleurs de la charte. Outils indiqués par le sujet : `filter: grayscale()`, `mix-blend-mode`, conteneur coloré.
@@ -148,7 +156,7 @@ Première version : toutes les photos en 780 px (cartes, fiches) ou 400 px (gale
 - **Le CSS fait l’essentiel** (technique du TP Carrousel de R112) : la piste est une ligne flex avec `overflow-x: auto`, `scroll-snap-type: x mandatory` (elle s’arrête toujours au début d’une carte) et `scroll-behavior: smooth`. Sans JavaScript, le carrousel marche encore : on fait défiler au doigt ou au pavé tactile.
 - **Le JavaScript** reprend la méthode de mon TP R112 (`querySelector`, `addEventListener`, `?.`, script en `type="module"`) : un clic appelle `scrollBy` d’une largeur de carte (calculée avec `offsetLeft`, donc juste même si la taille du texte change) ; l’évènement `scroll` met à jour le compteur.
 - **Accessibilité** : les boutons sont de vrais `<button>` avec un texte alternatif (« Sortie précédente », « Sortie suivante »), atteignables au clavier ; le compteur a `aria-live="polite"`, pour qu’un lecteur d’écran annonce la nouvelle position ; le défilement animé est coupé par `prefers-reduced-motion`.
-- **Commentaire** : en tête du fichier, la page concernée et les sources (cours R112 et MDN), comme le demande R112. L’URL complète de la page sera ajoutée à la mise en ligne.
+- **Commentaire** : en tête du fichier, la page concernée et les sources (cours R112 et MDN), comme le demande R112. Le commentaire donne l’adresse complète de la page en ligne (https://arthisrouby.fr/…).
 
 ## L’IA
 
